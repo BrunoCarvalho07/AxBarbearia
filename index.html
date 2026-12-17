@@ -167,7 +167,7 @@
     <div class="container nav-wrap">
       <a href="#inicio" class="brand">
         <img src="assets/images/logo.png" alt="" width="48" height="48">
-        <span><strong>AX Barbearia</strong><span class="glow-row"><span class="pole-glow" aria-hidden="true"><i></i></span><small>Unidade Penha</small><span class="pole-glow" aria-hidden="true"><i></i></span></span></span>
+        <span><strong>AX Barbearia</strong><small>Unidade Penha</small></span>
       </a>
       <nav class="nav-desktop" aria-label="Navegação principal">
         <a href="#inicio">Início</a>
@@ -335,16 +335,20 @@
   <!-- ===================== 6. GALERIA ===================== -->
   <section class="section" id="galeria" aria-labelledby="galTitle">
     <div class="container">
-      <header class="section-head">
-        <p class="kicker">Referências de estilo</p>
-        <h2 id="galTitle" data-razor>Pra chegar já <span class="gold">sabendo</span></h2>
+      <header class="section-head section-head--center">
+        <p class="kicker"><span>Nosso Trabalho</span></p>
+        <h2 id="galTitle" data-razor>Galeria de Estilos &amp; <span class="gold">Transformações</span></h2>
+        <p>Confira alguns dos cortes e acabamentos de barba realizados na Ax Barbearia.</p>
       </header>
-      <!-- Fotos ilustrativas (banco de imagens). Troque por fotos reais da barbearia. -->
+      <!-- Fotos ilustrativas (banco de imagens). Troque por fotos reais da barbearia.
+           Se uma foto não carregar, ela some sozinha (ver ui.js). -->
       <div class="gallery" data-stagger>
-        <figure><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=80" alt="Corte com degradê" loading="lazy" width="340" height="420"><figcaption>Fade High Precision</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80" alt="Barba com toalha quente" loading="lazy" width="340" height="420"><figcaption>Barba Terapia Ritual</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80" alt="Corte clássico na tesoura" loading="lazy" width="340" height="420"><figcaption>Corte Clássico Executivo</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1517832606589-7629c3395909?auto=format&fit=crop&w=700&q=80" alt="Desenho de barba" loading="lazy" width="340" height="420"><figcaption>Design &amp; Pigmentação</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=80" alt="Corte de cabelo masculino com degradê" loading="lazy" width="340" height="340"><figcaption><strong>Fade High Precision</strong><small>Degradê navalhado e textura superior</small></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80" alt="Kit de barbeiro com máquinas e tesoura" loading="lazy" width="340" height="340"><figcaption><strong>Barba Terapia Ritual</strong><small>Toalha aquecida e desenho linear</small></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80" alt="Barbeiro finalizando contorno na navalha" loading="lazy" width="340" height="340"><figcaption><strong>Corte Clássico Executivo</strong><small>Elegância atemporal na tesoura</small></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=80" alt="Barbeiro atendendo cliente" loading="lazy" width="340" height="340"><figcaption><strong>Atendimento Premium</strong><small>Cada detalhe no seu tempo</small></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=80" alt="Cadeiras de barbeiro" loading="lazy" width="340" height="340"><figcaption><strong>Ambiente AX</strong><small>Cadeiras clássicas e conforto</small></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=700&q=80" alt="Acabamento de barba na navalha" loading="lazy" width="340" height="340"><figcaption><strong>Acabamento Navalhado</strong><small>Contorno nítido e visual marcante</small></figcaption></figure>
       </div>
     </div>
   </section>
@@ -385,16 +389,55 @@
 
   <!-- ===================== RODAPÉ ===================== -->
   <footer class="footer">
-    <div class="container footer-grid">
-      <div class="brand"><img src="assets/images/logo.png" alt="" width="48" height="48"><span><strong>AX Barbearia</strong><small>Unidade Penha</small></span></div>
-      <p>Quarta a sábado, com hora marcada.<br><a href="admin.html">Área do barbeiro</a></p>
-      <p>Desenvolvido por <a href="https://www.linkedin.com/in/bruno-carvalho-silvaa" target="_blank" rel="noopener noreferrer">Bruno Carvalho</a></p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="brand"><img src="assets/images/logo.png" alt="" width="54" height="54"><span><strong>AX Barbearia</strong><small>Unidade Penha</small></span></a>
+          <p>O refúgio do homem de bom gosto. Cuidados estéticos masculinos com atendimento personalizado, ambiente de alto padrão e ao lado do metrô Guilhermina.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">A Barbearia</a></li>
+            <li><a href="#servicos">Serviços &amp; Preços</a></li>
+            <li><a href="#clube">Clube AX</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#agendamento">Agendamento</a></li>
+            <li><a href="admin.html" class="gold"><i class="fa-solid fa-lock" aria-hidden="true"></i> Painel do Barbeiro</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Serviços</h4>
+          <ul>
+            <li><a href="#servicos">Corte</a></li>
+            <li><a href="#servicos">Barba</a></li>
+            <li><a href="#servicos">Combos</a></li>
+            <li><a href="#servicos">Sobrancelha</a></li>
+            <li><a href="#servicos">Químicas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Conecte-se</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/axbarbeariastudio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @axbarbeariastudio</a></li>
+            <li><a href="https://maps.app.goo.gl/Qq7guWSfkcZFBgSc9" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Google Maps Penha</a></li>
+            <li><a href="https://wa.me/5511948568716" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> (11) 94856-8716</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Ax Barbearia - Todos os direitos reservados. Unidade Penha.</div>
+        <div>Desenvolvido por <a href="https://www.linkedin.com/in/bruno-carvalho-silvaa" target="_blank" rel="noopener noreferrer" class="dev-link"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> Bruno Carvalho</a></div>
+      </div>
     </div>
   </footer>
 
-  <!-- Botões laterais: Instagram à esquerda, WhatsApp à direita -->
-  <a class="float-btn float-btn--ig" href="https://www.instagram.com/axbarbeariastudio" target="_blank" rel="noopener noreferrer" aria-label="Instagram da AX Barbearia"><span class="shine"></span><i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="tip">Instagram</span></a>
-  <a class="float-btn float-btn--wa" href="https://wa.me/5511948568716" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp"><span class="shine"></span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="tip">WhatsApp</span></a>
+  <!-- Botões laterais, empilhados à direita -->
+  <div class="float-stack">
+  <a class="float-btn float-btn--ig" href="https://www.instagram.com/axbarbeariastudio" target="_blank" rel="noopener noreferrer" aria-label="Instagram da AX Barbearia"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="tip">Instagram</span></a>
+  <a class="float-btn float-btn--wa" href="https://wa.me/5511948568716" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="tip">WhatsApp</span></a>
+  </div>
 
   <!-- Ordem importa: configuração → regras → dados → telas -->
   <script src="assets/js/data/config.js"></script>

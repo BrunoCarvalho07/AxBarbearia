@@ -51,6 +51,13 @@
     } else observer.observe(el);
   });
 
+  /* ---------- Galeria: foto que não carrega é removida ---------- */
+  document.querySelectorAll('.gallery img').forEach(img => {
+    const drop = () => img.closest('figure')?.remove();
+    img.addEventListener('error', drop);
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) setTimeout(() => { if (img.naturalWidth === 0 && img.complete) drop(); }, 0);
+  });
+
   /* ---------- Pré-carregamento ---------- */
   setTimeout(() => $('preloader').classList.add('done'), 450);
 
