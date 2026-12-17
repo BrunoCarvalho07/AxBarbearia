@@ -13,7 +13,7 @@
   <meta name="keywords" content="barbearia na penha, barbearia metro guilhermina, ax barbearia, corte masculino penha, barbearia zona leste sp, barba terapia, degradê penha">
   <meta name="author" content="Bruno Carvalho">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#050505">
+  <meta name="theme-color" content="#050b14">
   <link rel="canonical" href="https://axbarbearia.com.br/">
 
   <!-- Meta Tags de Geolocalização para SEO Local (Google Maps & Busca Local) -->
@@ -97,6 +97,39 @@
       "@type": "AggregateRating",
       "ratingValue": "5.0",
       "reviewCount": "120"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Serviços da Barbearia",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Corte masculino"
+          },
+          "price": "45.00",
+          "priceCurrency": "BRL"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Barba completa"
+          },
+          "price": "35.00",
+          "priceCurrency": "BRL"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Combo corte + barba"
+          },
+          "price": "70.00",
+          "priceCurrency": "BRL"
+        }
+      ]
     }
   }
   </script>
@@ -104,120 +137,194 @@
   <!-- Favicon Oficial em Alta Resolução -->
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="apple-touch-icon" href="assets/images/logo.png">
+
+  <!-- Fontes do Google com Preconnect e Display Swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 (Ícones) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Folha de Estilos Customizada e Modular -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
+  <!-- ==========================================================================
+       INDICADOR DE ROLAGEM (SCROLL PROGRESS BAR)
+       ========================================================================== -->
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- ==========================================================================
+       TELA DE PRÉ-CARREGAMENTO (PRELOADER SCREEN)
+       ========================================================================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img src="assets/images/logo.png" alt="Ax Barbearia Logo" class="preloader-logo" width="110" height="110">
+    <div class="preloader-spinner"></div>
+  </div>
+
+  <!-- ==========================================================================
+       CABEÇALHO FIXO & NAVEGAÇÃO PRINCIPAL (HEADER COM GLASSMORPHISM)
+       ========================================================================== -->
   <header class="header" id="mainHeader">
     <div class="container nav-wrap">
-      <a href="#inicio" class="logo-link">
-        <img src="assets/images/logo.png" alt="" class="logo-img" width="44" height="44">
-        <span class="logo-brand">AX Barbearia</span>
+      
+      <!-- Logotipo e Nome Oficial -->
+      <a href="#inicio" class="logo-link" title="Ax Barbearia - Ir para a página inicial">
+        <img src="assets/images/logo.png" alt="Ax Barbearia - Unidade Penha" class="logo-img" width="54" height="54">
+        <div class="logo-text">
+          <span class="logo-brand">Ax Barbearia</span>
+          <span class="logo-branch">UNIDADE PENHA</span>
+        </div>
       </a>
-      <nav aria-label="Navegação principal"><ul class="nav-links">
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#combos">Combos</a></li>
-          <li><a href="#planos">Planos Mensais</a></li>
-          <li><a href="#agendamento">Agendar</a></li>
-      </ul></nav>
-      <div class="nav-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="Alternar tema">☾</button>
-        <a href="admin.html" class="icon-btn" title="Área do barbeiro" aria-label="Área do barbeiro"><i class="fa-solid fa-lock" aria-hidden="true"></i></a>
-        <a href="#agendamento" class="pill pill-solid pill-sm header-cta">Agendar</a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+      <!-- Menu de Links Desktop -->
+      <nav aria-label="Navegação Principal">
+        <ul class="nav-links">
+          <li><a href="#inicio" class="nav-link">Início</a></li>
+          <li><a href="#sobre" class="nav-link">A Barbearia</a></li>
+          <li><a href="#servicos" class="nav-link">Serviços & Preços</a></li>
+          <li><a href="#galeria" class="nav-link">Galeria</a></li>
+          <li><a href="#avaliacoes" class="nav-link">Avaliações</a></li>
+          <li><a href="#localizacao" class="nav-link">Localização</a></li>
+        </ul>
+      </nav>
+
+        <!-- Botão CTA de Agendamento, Alternador de Tema e Menu Hambúrguer -->
+        <div class="nav-actions">
+          <!-- Botão de Alternância Modo Claro / Modo Escuro -->
+          <button class="theme-toggle" id="themeToggle" aria-label="Alternar entre modo claro e escuro" title="Alternar tema">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+          </button>
+
+          <a href="#agendamento" class="btn btn-gold btn-header-hide" title="Agendar horário no WhatsApp">
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+            <span>Agendar Horário</span>
+          </a>
+
+          <!-- Botão Hambúrguer para Mobile -->
+          <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu de Navegação" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
-  <aside class="mobile-nav" id="mobileNav" aria-label="Menu móvel">
-    <button type="button" class="icon-btn" id="mobileNavClose" aria-label="Fechar menu">✕</button>
+  <!-- ==========================================================================
+       MENU MOBILE DRAWER (COM BOTÃO FECHAR X)
+       ========================================================================== -->
+  <aside class="mobile-nav" id="mobileNav" aria-label="Menu Móvel" aria-hidden="true">
+    <!-- Botão Fechar (X) -->
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fechar Menu">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+
+    <!-- Links do Menu Móvel -->
     <ul>
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#combos">Combos</a></li>
-          <li><a href="#planos">Planos Mensais</a></li>
-          <li><a href="#agendamento">Agendar</a></li>
-          <li><a href="#sobre">A Barbearia</a></li>
-          <li><a href="#galeria">Galeria</a></li>
-          <li><a href="#localizacao">Localização</a></li>
-          <li><a href="admin.html">Área do barbeiro</a></li>
+      <li><a href="#inicio" class="nav-link">Início</a></li>
+      <li><a href="#sobre" class="nav-link">A Barbearia</a></li>
+      <li><a href="#servicos" class="nav-link">Serviços & Preços</a></li>
+      <li><a href="#galeria" class="nav-link">Galeria</a></li>
+      <li><a href="#avaliacoes" class="nav-link">Avaliações</a></li>
+      <li><a href="#localizacao" class="nav-link">Localização</a></li>
+      <li><a href="admin.html" class="nav-link" style="font-size: 1.1rem; opacity: 0.75;"><i class="fa-solid fa-lock"></i> Área Admin</a></li>
     </ul>
+
+    <!-- Ação de Agendamento Móvel -->
+    <a href="#agendamento" class="btn btn-gold">
+      <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+      <span>Agendar Horário</span>
+    </a>
   </aside>
 
-  <main>
-  <section class="hero" id="inicio" aria-labelledby="heroTitle">
-    <span class="hero-word hero-word-back" aria-hidden="true">AX</span>
-    <canvas id="chairCanvas" class="hero-canvas" aria-hidden="true"></canvas>
-    <span class="hero-word hero-word-front" aria-hidden="true">BARBEARIA</span>
-    <div class="container hero-content">
-      <p class="eyebrow">Penha · ao lado do Metrô Guilhermina</p>
-      <h1 id="heroTitle">Você escolhe o corte. A gente passa o pente fino.</h1>
-      <p class="hero-sub">Corte, barba e acabamento com hora marcada.</p>
-      <div class="hero-cta">
-        <a href="#agendamento" class="pill pill-solid">Agendar cadeira</a>
-        <a href="#servicos" class="pill pill-ghost">Ver preços e planos</a>
-      </div>
-      <p class="hero-proof"><span aria-hidden="true">★★★★★</span> 4,9 · AVALIAÇÕES NO GOOGLE</p>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
-
-  <section class="section" id="servicos" aria-labelledby="servicesTitle">
+  <!-- ==========================================================================
+       SEÇÃO 1: HERO / APRESENTAÇÃO PRINCIPAL
+       ========================================================================== -->
+  <section class="hero" id="inicio" aria-labelledby="heroMainTitle">
+    <div class="hero-bg-glow" aria-hidden="true"></div>
     <div class="container">
-      <header class="section-head reveal"><p class="eyebrow">Cardápio de cortes</p><h2 id="servicesTitle">Cada serviço, sua ferramenta</h2></header>
-      <div class="menu-layout">
-        <ul class="menu" id="serviceMenu"></ul>
-        <div class="tool-stage" id="toolStage" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="combos" aria-labelledby="combosTitle">
-    <div class="container">
-      <header class="section-head reveal"><p class="eyebrow">Combos</p><h2 id="combosTitle">Mais cuidado, menos preço</h2></header>
-      <div class="card-grid" id="comboGrid"></div>
-    </div>
-  </section>
-
-  <section class="section" id="planos" aria-labelledby="plansTitle">
-    <div class="container">
-      <header class="section-head reveal"><p class="eyebrow">Clube AX</p><h2 id="plansTitle">Planos mensais</h2><p>A adesão é confirmada e paga direto na barbearia.</p></header>
-      <div class="card-grid" id="planGrid"></div>
-    </div>
-  </section>
-
-  <section class="section" id="agendamento" aria-labelledby="bookingTitle">
-    <div class="container">
-      <header class="section-head reveal"><p class="eyebrow">Agendamento online</p><h2 id="bookingTitle">Reserve sua cadeira</h2></header>
-      <form class="booking reveal" id="bookingForm" novalidate>
-        <div>
-          <label class="field"><span>1. Serviço, combo ou plano</span><select id="bookService"></select></label>
-          <fieldset class="field"><legend>2. Barbeiro</legend><div class="chips" id="barberList"></div></fieldset>
-          <label class="field"><span>3. Data</span><input type="date" id="bookDate"></label>
-          <fieldset class="field"><legend>Horário</legend><div class="slots" id="slots"></div></fieldset>
-        </div>
-        <div>
-          <label class="field"><span>4. Seu nome</span><input type="text" id="clientName" autocomplete="name" maxlength="60"></label>
-          <label class="field"><span>WhatsApp com DDD</span><input type="tel" id="clientPhone" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" maxlength="20"></label>
-          <label class="field"><span>Observações (opcional)</span><input type="text" id="clientNotes" maxlength="140"></label>
-          <dl class="summary" id="summary"></dl>
-          <p class="form-error" id="bookError" role="alert"></p>
-          <button type="submit" class="pill pill-solid pill-block">Confirmar agendamento</button>
-          <div class="done" id="bookingDone" role="status" hidden>
-            <strong>Horário reservado</strong>
-            <p id="doneText"></p>
-            <a id="doneLink" class="pill pill-ghost" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp</a>
+      <div class="hero-grid">
+        
+        <!-- Conteúdo Textual do Hero -->
+        <div class="hero-content">
+          <div class="hero-badge reveal">
+            <!-- Sinal de Barbeiro Clássico Brilhante e Animado (Lado Esquerdo) -->
+            <span class="barber-pole-glow" title="Tradicional Barber Pole" aria-hidden="true">
+              <span class="barber-stripes"></span>
+            </span>
+            <span>EXCLUSIVIDADE • TRADIÇÃO • PRECISÃO</span>
+            <!-- Sinal de Barbeiro Clássico Brilhante e Animado (Lado Direito) -->
+            <span class="barber-pole-glow" title="Tradicional Barber Pole" aria-hidden="true">
+              <span class="barber-stripes"></span>
+            </span>
           </div>
-        </div>
-      </form>
+
+          <h1 class="hero-title reveal reveal-delay-1" id="heroMainTitle">
+            A ARTE DO CORTE CLÁSSICO E A <span class="title-gold">ELEGÂNCIA MODERNA</span>
+          </h1>
+
+          <p class="hero-desc reveal reveal-delay-2">
+            Bem-vindo à <strong>Ax Barbearia - Unidade Penha</strong>. Mais que um corte de cabelo ou barba, proporcionamos uma experiência de bem-estar, estilo refinado e excelência nos detalhes para o homem contemporâneo. Localizado estrategicamente <strong>ao lado do metrô Guilhermina</strong>, na Zona Leste de São Paulo.
+          </p>
+
+          <!-- Botões de Ação Rápida -->
+          <div class="hero-cta reveal reveal-delay-3">
+            <a href="#agendamento" class="btn btn-gold">
+              <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>
+              <span>Agendar no WhatsApp</span>
+            </a>
+            <a href="#servicos" class="btn btn-outline">
+              <i class="fa-solid fa-scissors" aria-hidden="true"></i>
+              <span>Ver Serviços & Valores</span>
+            </a>
+          </div>
+
+
+        <!-- Mídia Visual / Card Estilo Framer -->
+        <div class="hero-media reveal reveal-delay-2">
+          <div class="hero-card-wrapper">
+            <div class="hero-main-card">
+              <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" alt="Interior e atendimento da Ax Barbearia Penha" class="hero-img" width="440" height="520">
+              <div class="hero-card-overlay">
+                <h4>AX BARBEARIA</h4>
+                <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Ao lado do Metrô Guilhermina - Penha</p>
+              </div>
+            </div>
+      </div>
     </div>
   </section>
 
+  <!-- ==========================================================================
+       SEÇÃO 2: LETREIRO INFINITO (INFINITE MARQUEE)
+       ========================================================================== -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <div class="marquee-item">CORTE MASCULINO <span class="dot"></span></div>
+        <div class="marquee-item">BARBA COMPLETA COM TOALHA QUENTE <span class="dot"></span></div>
+        <div class="marquee-item">COMBO CORTE + BARBA <span class="dot"></span></div>
+        <div class="marquee-item">SOBRANCELHA NA NAVALHA <span class="dot"></span></div>
+        <div class="marquee-item">PIGMENTAÇÃO DE BARBA <span class="dot"></span></div>
+        <div class="marquee-item">AO LADO DO METRÔ GUILHERMINA <span class="dot"></span></div>
+      </div>
+      <div class="marquee-content">
+        <div class="marquee-item">CORTE MASCULINO <span class="dot"></span></div>
+        <div class="marquee-item">BARBA COMPLETA COM TOALHA QUENTE <span class="dot"></span></div>
+        <div class="marquee-item">COMBO CORTE + BARBA <span class="dot"></span></div>
+        <div class="marquee-item">SOBRANCELHA NA NAVALHA <span class="dot"></span></div>
+        <div class="marquee-item">PIGMENTAÇÃO DE BARBA <span class="dot"></span></div>
+        <div class="marquee-item">AO LADO DO METRÔ GUILHERMINA <span class="dot"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SEÇÃO 3: SOBRE / A EXPERIÊNCIA AX BARBEARIA
+       ========================================================================== -->
   <section class="about" id="sobre" aria-labelledby="aboutSectionTitle">
     <div class="container">
       <div class="about-grid">
@@ -287,7 +394,7 @@
 
           </div>
 
-          <a href="#agendamento" class="pill pill-solid reveal reveal-delay-4">
+          <a href="#agendamento" class="btn btn-gold reveal reveal-delay-4">
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             <span>Vivencie essa Experiência</span>
           </a>
@@ -297,6 +404,193 @@
     </div>
   </section>
 
+  <!-- ==========================================================================
+       SEÇÃO 4: SERVIÇOS & TABELA DE PREÇOS (FORMATO EM LISTA - IMAGEM OFICIAL)
+       ========================================================================== -->
+  <section class="services" id="servicos" aria-labelledby="servicesTitle">
+    <div class="container">
+      
+      <!-- Cabeçalho da Seção de Serviços -->
+      <div class="section-header reveal">
+        <div class="sub-tag">Menu de Serviços</div>
+        <h2 id="servicesTitle">Tabela de <span class="title-gold">Cortes & Procedimentos</span></h2>
+        <p>Clique em qualquer procedimento para agendar instantaneamente o seu horário.</p>
+      </div>
+
+      <!-- Container da Lista de Preços -->
+      <div class="price-list-wrapper reveal">
+        
+        <!-- Item 1: Corte masculino -->
+        <div class="price-item" onclick="selectServiceForBooking('corte')" role="button" tabindex="0" aria-label="Agendar Corte masculino por R$ 45">
+          <div class="price-item-info">
+            <h3 class="price-item-title">Corte masculino</h3>
+            <p class="price-item-desc">Tesoura e máquina, com acabamento na navalha</p>
+          </div>
+          <div class="price-item-value">
+            <span>R$ 45</span>
+            <span class="price-item-action">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </div>
+
+        <!-- Item 2: Barba completa -->
+        <div class="price-item" onclick="selectServiceForBooking('barba')" role="button" tabindex="0" aria-label="Agendar Barba completa por R$ 35">
+          <div class="price-item-info">
+            <h3 class="price-item-title">Barba completa</h3>
+            <p class="price-item-desc">Toalha quente, navalha e finalização</p>
+          </div>
+          <div class="price-item-value">
+            <span>R$ 35</span>
+            <span class="price-item-action">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </div>
+
+        <!-- Item 3: Combo corte + barba -->
+        <div class="price-item" onclick="selectServiceForBooking('combo')" role="button" tabindex="0" aria-label="Agendar Combo corte mais barba por R$ 70">
+          <div class="price-item-info">
+            <h3 class="price-item-title">Combo corte + barba</h3>
+            <p class="price-item-desc">O ritual completo em uma única sessão</p>
+          </div>
+          <div class="price-item-value">
+            <span>R$ 70</span>
+            <span class="price-item-action">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </div>
+
+        <!-- Item 4: Sobrancelha na navalha -->
+        <div class="price-item" onclick="selectServiceForBooking('sobrancelha')" role="button" tabindex="0" aria-label="Agendar Sobrancelha na navalha por R$ 20">
+          <div class="price-item-info">
+            <h3 class="price-item-title">Sobrancelha na navalha</h3>
+            <p class="price-item-desc">Design e alinhamento</p>
+          </div>
+          <div class="price-item-value">
+            <span>R$ 20</span>
+            <span class="price-item-action">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </div>
+
+        <!-- Item 5: Pigmentação de barba -->
+        <div class="price-item" onclick="selectServiceForBooking('pigmentacao')" role="button" tabindex="0" aria-label="Agendar Pigmentação de barba por R$ 40">
+          <div class="price-item-info">
+            <h3 class="price-item-title">Pigmentação de barba</h3>
+            <p class="price-item-desc">Uniformiza falhas e realça o contorno</p>
+          </div>
+          <div class="price-item-value">
+            <span>R$ 40</span>
+            <span class="price-item-action">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </div>
+
+        <!-- Rodapé do Quadro de Preços -->
+        <div class="price-list-footer">
+          <a href="#agendamento" class="btn btn-gold">
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+            <span>Ir para Agendamento Completo</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SEÇÃO 5: AGENDAMENTO ONLINE & WHATSAPP
+       ========================================================================== -->
+  <section class="booking-section" id="agendamento" aria-labelledby="bookingSectionTitle">
+    <div class="container">
+      
+      <!-- Cabeçalho do Agendamento -->
+      <div class="section-header reveal">
+        <div class="sub-tag">Agendamento Online</div>
+        <h2 id="bookingSectionTitle">Escolha Seu Dia e <span class="title-gold">Horário</span></h2>
+        <p>Preencha os dados abaixo. O sistema preparará a sua solicitação com envio direto para o WhatsApp da barbearia.</p>
+      </div>
+
+      <!-- Caixa Principal do Formulário -->
+      <div class="booking-wrapper reveal">
+        <form id="bookingForm" novalidate>
+          <div class="booking-grid">
+            
+            <!-- Coluna da Esquerda: Serviços, Data e Slots de Horário -->
+            <div>
+              <div class="form-group">
+                <label for="bookService"><i class="fa-solid fa-scissors" aria-hidden="true"></i> Selecione o Serviço</label>
+                <select id="bookService" class="form-control" required>
+                  <option value="corte" data-price="R$ 45">Corte masculino (R$ 45)</option>
+                  <option value="barba" data-price="R$ 35">Barba completa (R$ 35)</option>
+                  <option value="combo" data-price="R$ 70" selected>Combo corte + barba (R$ 70)</option>
+                  <option value="sobrancelha" data-price="R$ 20">Sobrancelha na navalha (R$ 20)</option>
+                  <option value="pigmentacao" data-price="R$ 40">Pigmentação de barba (R$ 40)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="bookDate"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Escolha a Data</label>
+                <input type="date" id="bookDate" class="form-control" required>
+              </div>
+
+              <div class="form-group">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+                  <label style="margin-bottom: 0;"><i class="fa-regular fa-clock" aria-hidden="true"></i> Horários Disponíveis</label>
+                  <span id="scheduleDayNote" style="font-size: 0.75rem; color: var(--gold-light); font-weight: 500;"></span>
+                </div>
+                <div class="slots-container" id="clientSlotsContainer">
+                  <!-- Horários gerados dinamicamente de acordo com o dia selecionado -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna da Direita: Dados do Cliente e Resumo -->
+            <div>
+              <div class="form-group">
+                <label for="clientName"><i class="fa-regular fa-user" aria-hidden="true"></i> Seu Nome Completo</label>
+                <input type="text" id="clientName" class="form-control" placeholder="Ex: Lucas Silva" required>
+              </div>
+
+              <div class="form-group">
+                <label for="clientNotes"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i> Observações (Opcional)</label>
+                <input type="text" id="clientNotes" class="form-control" placeholder="Ex: Quero degradê navalhado bem baixo, etc.">
+              </div>
+
+              <!-- Cartão de Resumo em Tempo Real -->
+              <div class="booking-summary-box">
+                <h4 style="font-family: var(--font-serif); font-size: 1.05rem; margin-bottom: 14px; color: var(--gold-light);">
+                  <i class="fa-solid fa-receipt" aria-hidden="true"></i> Resumo do Agendamento
+                </h4>
+                <div class="summary-row">
+                  <span class="summary-label">Serviço:</span>
+                  <span class="summary-val" id="sumService">Combo corte + barba</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">Data:</span>
+                  <span class="summary-val" id="sumDate">Hoje</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">Horário:</span>
+                  <span class="summary-val" id="sumTime">09:00</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">Valor Estimado:</span>
+                  <span class="summary-val gold" id="sumPrice">R$ 70</span>
+                </div>
+              </div>
+
+              <!-- Botão de Confirmação e Redirecionamento -->
+              <button type="submit" class="btn btn-gold btn-book-submit">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;" aria-hidden="true"></i>
+                <span>Confirmar e Enviar via WhatsApp</span>
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SEÇÃO 6: GALERIA DE FOTOS / ESTILOS
+       ========================================================================== -->
   <section class="gallery-section" id="galeria" aria-labelledby="galleryTitle">
     <div class="container">
       <div class="section-header reveal">
@@ -345,6 +639,9 @@
     </div>
   </section>
 
+  <!-- ==========================================================================
+       SEÇÃO 7: DEPOIMENTOS & AVALIAÇÕES 5 ESTRELAS
+       ========================================================================== -->
   <section class="reviews-section" id="avaliacoes" aria-labelledby="reviewsTitle">
     <div class="container">
       <div class="section-header reveal">
@@ -408,6 +705,9 @@
     </div>
   </section>
 
+  <!-- ==========================================================================
+       SEÇÃO 8: LOCALIZAÇÃO & MAPA (UNIDADE PENHA / METRÔ GUILHERMINA)
+       ========================================================================== -->
   <section class="location-section" id="localizacao" aria-labelledby="locationTitle">
     <div class="container">
       <div class="location-box reveal">
@@ -443,11 +743,11 @@
 
           <!-- Botões de Ação para Rotas e Redes -->
           <div style="margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap;">
-            <a href="https://maps.app.goo.gl/Qq7guWSfkcZFBgSc9" target="_blank" rel="noopener noreferrer" class="pill pill-solid" title="Abrir localização no Google Maps">
+            <a href="https://maps.app.goo.gl/Qq7guWSfkcZFBgSc9" target="_blank" rel="noopener noreferrer" class="btn btn-gold" title="Abrir localização no Google Maps">
               <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>
               <span>Como Chegar (Google Maps)</span>
             </a>
-            <a href="https://www.instagram.com/axbarbeariastudio?stkn=MWMyZDdxZzQzYmV3ZQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="pill pill-ghost" title="Visitar perfil da Ax Barbearia no Instagram">
+            <a href="https://www.instagram.com/axbarbeariastudio?stkn=MWMyZDdxZzQzYmV3ZQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn btn-outline" title="Visitar perfil da Ax Barbearia no Instagram">
               <i class="fa-brands fa-instagram" aria-hidden="true"></i>
               <span>Ver Instagram</span>
             </a>
@@ -468,8 +768,10 @@
       </div>
     </div>
   </section>
-  </main>
 
+  <!-- ==========================================================================
+       RODAPÉ / FOOTER (COM CRÉDITO BRUNO CARVALHO LINKEDIN)
+       ========================================================================== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -495,14 +797,20 @@
             <li><a href="#servicos">Serviços & Preços</a></li>
             <li><a href="#galeria">Galeria</a></li>
             <li><a href="#agendamento">Agendamento</a></li>
-            <li><a href="admin.html"><i class="fa-solid fa-lock"></i> Painel do Barbeiro</a></li>
+            <li><a href="admin.html" style="color: var(--gold-light);"><i class="fa-solid fa-lock"></i> Painel do Barbeiro</a></li>
           </ul>
         </div>
 
         <!-- Lista de Serviços no Rodapé -->
         <div class="footer-col">
           <h4>Serviços</h4>
-          <ul id="footerServices"></ul>
+          <ul>
+            <li><a href="#servicos">Corte Masculino</a></li>
+            <li><a href="#servicos">Barba Completa</a></li>
+            <li><a href="#servicos">Combo Corte + Barba</a></li>
+            <li><a href="#servicos">Sobrancelha na Navalha</a></li>
+            <li><a href="#servicos">Pigmentação de Barba</a></li>
+          </ul>
         </div>
 
         <!-- Canais de Contato -->
@@ -532,6 +840,9 @@
     </div>
   </footer>
 
+  <!-- ==========================================================================
+       BOTÕES FLUTUANTES FIXOS (WHATSAPP & INSTAGRAM)
+       ========================================================================== -->
   <div class="floating-actions" aria-label="Ações Rápidas de Contato">
     
     <!-- Botão Flutuante: Instagram Oficial -->
@@ -560,16 +871,7 @@
 
   </div>
 
-  <script src="assets/vendor/three.min.js"></script>
-  <script src="assets/js/data/catalog.js"></script>
-  <script src="assets/js/core/config.js"></script>
-  <script src="assets/js/core/utils.js"></script>
-  <script src="assets/js/core/schedule.js"></script>
-  <script src="assets/js/core/store.js"></script>
-  <script src="assets/js/site/tools.js"></script>
-  <script src="assets/js/site/render.js"></script>
-  <script src="assets/js/site/booking.js"></script>
-  <script src="assets/js/site/chair.js"></script>
-  <script src="assets/js/site/ui.js"></script>
+  <!-- Script Modular com Comentários Completos -->
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
