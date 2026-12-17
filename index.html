@@ -117,7 +117,7 @@
             "@type": "Service",
             "name": "Barba completa"
           },
-          "price": "35.00",
+          "price": "45.00",
           "priceCurrency": "BRL"
         },
         {
@@ -126,7 +126,7 @@
             "@type": "Service",
             "name": "Combo corte + barba"
           },
-          "price": "70.00",
+          "price": "75.00",
           "priceCurrency": "BRL"
         }
       ]
@@ -138,740 +138,275 @@
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="apple-touch-icon" href="assets/images/logo.png">
 
-  <!-- Fontes do Google com Preconnect e Display Swap -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome 6 (Ícones) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <!-- Folha de Estilos Customizada e Modular -->
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Fontes e ícones locais: o site funciona mesmo sem CDN -->
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/solid.min.css">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/brands.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    /* Aplica o tema antes de desenhar a página e habilita as animações */
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('ax_theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#inicio">Pular para o conteúdo</a>
 
-  <!-- ==========================================================================
-       INDICADOR DE ROLAGEM (SCROLL PROGRESS BAR)
-       ========================================================================== -->
-  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  <!-- Barra de progresso da rolagem -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- ==========================================================================
-       TELA DE PRÉ-CARREGAMENTO (PRELOADER SCREEN)
-       ========================================================================== -->
+  <!-- Pré-carregamento (some sozinho; ver ui.js) -->
   <div class="preloader" id="preloader" aria-hidden="true">
-    <img src="assets/images/logo.png" alt="Ax Barbearia Logo" class="preloader-logo" width="110" height="110">
-    <div class="preloader-spinner"></div>
+    <img src="assets/images/logo.png" alt="" width="110" height="110">
+    <span class="pole pole--wide"></span>
   </div>
 
-  <!-- ==========================================================================
-       CABEÇALHO FIXO & NAVEGAÇÃO PRINCIPAL (HEADER COM GLASSMORPHISM)
-       ========================================================================== -->
-  <header class="header" id="mainHeader">
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="header" id="header">
     <div class="container nav-wrap">
-      
-      <!-- Logotipo e Nome Oficial -->
-      <a href="#inicio" class="logo-link" title="Ax Barbearia - Ir para a página inicial">
-        <img src="assets/images/logo.png" alt="Ax Barbearia - Unidade Penha" class="logo-img" width="54" height="54">
-        <div class="logo-text">
-          <span class="logo-brand">Ax Barbearia</span>
-          <span class="logo-branch">UNIDADE PENHA</span>
-        </div>
+      <a href="#inicio" class="brand">
+        <img src="assets/images/logo.png" alt="" width="48" height="48">
+        <span><strong>AX Barbearia</strong><span class="glow-row"><span class="pole-glow" aria-hidden="true"><i></i></span><small>Unidade Penha</small><span class="pole-glow" aria-hidden="true"><i></i></span></span></span>
       </a>
-
-      <!-- Menu de Links Desktop -->
-      <nav aria-label="Navegação Principal">
-        <ul class="nav-links">
-          <li><a href="#inicio" class="nav-link">Início</a></li>
-          <li><a href="#sobre" class="nav-link">A Barbearia</a></li>
-          <li><a href="#servicos" class="nav-link">Serviços & Preços</a></li>
-          <li><a href="#galeria" class="nav-link">Galeria</a></li>
-          <li><a href="#avaliacoes" class="nav-link">Avaliações</a></li>
-          <li><a href="#localizacao" class="nav-link">Localização</a></li>
-        </ul>
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">A Barbearia</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#clube">Clube AX</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#localizacao">Localização</a>
       </nav>
-
-        <!-- Botão CTA de Agendamento, Alternador de Tema e Menu Hambúrguer -->
-        <div class="nav-actions">
-          <!-- Botão de Alternância Modo Claro / Modo Escuro -->
-          <button class="theme-toggle" id="themeToggle" aria-label="Alternar entre modo claro e escuro" title="Alternar tema">
-            <i class="fa-solid fa-moon" id="themeIcon"></i>
-          </button>
-
-          <a href="#agendamento" class="btn btn-gold btn-header-hide" title="Agendar horário no WhatsApp">
-            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
-            <span>Agendar Horário</span>
-          </a>
-
-          <!-- Botão Hambúrguer para Mobile -->
-          <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu de Navegação" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Alternar tema claro e escuro"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
+        <a href="#agendamento" class="btn btn-gold btn-pole nav-cta">Agendar</a>
+        <!-- Botão "navalha": três linhas assimétricas que se cruzam em X -->
+        <button type="button" class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <!-- ==========================================================================
-       MENU MOBILE DRAWER (COM BOTÃO FECHAR X)
-       ========================================================================== -->
-  <aside class="mobile-nav" id="mobileNav" aria-label="Menu Móvel" aria-hidden="true">
-    <!-- Botão Fechar (X) -->
-    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fechar Menu">
-      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-    </button>
-
-    <!-- Links do Menu Móvel -->
-    <ul>
-      <li><a href="#inicio" class="nav-link">Início</a></li>
-      <li><a href="#sobre" class="nav-link">A Barbearia</a></li>
-      <li><a href="#servicos" class="nav-link">Serviços & Preços</a></li>
-      <li><a href="#galeria" class="nav-link">Galeria</a></li>
-      <li><a href="#avaliacoes" class="nav-link">Avaliações</a></li>
-      <li><a href="#localizacao" class="nav-link">Localização</a></li>
-      <li><a href="admin.html" class="nav-link" style="font-size: 1.1rem; opacity: 0.75;"><i class="fa-solid fa-lock"></i> Área Admin</a></li>
-    </ul>
-
-    <!-- Ação de Agendamento Móvel -->
-    <a href="#agendamento" class="btn btn-gold">
-      <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
-      <span>Agendar Horário</span>
-    </a>
+  <!-- ===================== MENU LATERAL (mobile) ===================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu" inert>
+    <nav>
+      <a href="#inicio"><em>01.</em> Início</a>
+      <a href="#servicos"><em>02.</em> Serviços</a>
+      <a href="#clube"><em>03.</em> Clube de Assinatura</a>
+      <a href="#agendamento"><em>04.</em> Agendar</a>
+      <a href="admin.html"><em>05.</em> Área do Barbeiro</a>
+    </nav>
+    <div class="drawer-actions">
+      <a class="btn btn-ghost" data-wa="Olá! Vim pelo site da AX Barbearia." target="_blank" rel="noopener noreferrer" href="https://wa.me/5511948568716"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+      <a class="btn btn-gold" href="#agendamento">Agendar horário</a>
+    </div>
   </aside>
 
-  <!-- ==========================================================================
-       SEÇÃO 1: HERO / APRESENTAÇÃO PRINCIPAL
-       ========================================================================== -->
-  <section class="hero" id="inicio" aria-labelledby="heroMainTitle">
-    <div class="hero-bg-glow" aria-hidden="true"></div>
-    <div class="container">
-      <div class="hero-grid">
-        
-        <!-- Conteúdo Textual do Hero -->
-        <div class="hero-content">
-          <div class="hero-badge reveal">
-            <!-- Sinal de Barbeiro Clássico Brilhante e Animado (Lado Esquerdo) -->
-            <span class="barber-pole-glow" title="Tradicional Barber Pole" aria-hidden="true">
-              <span class="barber-stripes"></span>
-            </span>
-            <span>EXCLUSIVIDADE • TRADIÇÃO • PRECISÃO</span>
-            <!-- Sinal de Barbeiro Clássico Brilhante e Animado (Lado Direito) -->
-            <span class="barber-pole-glow" title="Tradicional Barber Pole" aria-hidden="true">
-              <span class="barber-stripes"></span>
-            </span>
-          </div>
+  <main>
+  <!-- ===================== 1. HERO ===================== -->
+  <section class="hero" id="inicio" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-badge"><span class="pole-glow" aria-hidden="true"><i></i></span> Exclusividade • Tradição • Precisão <span class="pole-glow" aria-hidden="true"><i></i></span></p>
+        <h1 id="heroTitle" data-razor>Corte na régua.<br><span class="gold">Barba no desenho.</span></h1>
+        <p class="lead">Hora marcada, navalha afiada e toalha quente. A AX fica do lado do metrô Guilhermina: você desce do trem, senta na cadeira e sai pronto.</p>
+        <div class="hero-cta">
+          <a href="#agendamento" class="btn btn-gold btn-pole">Marcar meu horário</a>
+          <a href="#clube" class="btn btn-ghost">Conhecer o Clube AX</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>Qua–Sex</strong>10:30 às 20:30</li>
+          <li><strong>Sábado</strong>9h às 17h</li>
+          <li><strong>Pagamento</strong>Pix, cartão e dinheiro</li>
+        </ul>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" alt="Barbeiro finalizando um corte" width="440" height="560">
+        <figcaption><strong>AX Barbearia</strong><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Ao lado do Metrô Guilhermina - Penha</figcaption>
+      </figure>
+    </div>
+  </section>
 
-          <h1 class="hero-title reveal reveal-delay-1" id="heroMainTitle">
-            A ARTE DO CORTE CLÁSSICO E A <span class="title-gold">ELEGÂNCIA MODERNA</span>
-          </h1>
+  <!-- Letreiro (preenchido com os serviços ativos) -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
-          <p class="hero-desc reveal reveal-delay-2">
-            Bem-vindo à <strong>Ax Barbearia - Unidade Penha</strong>. Mais que um corte de cabelo ou barba, proporcionamos uma experiência de bem-estar, estilo refinado e excelência nos detalhes para o homem contemporâneo. Localizado estrategicamente <strong>ao lado do metrô Guilhermina</strong>, na Zona Leste de São Paulo.
-          </p>
-
-          <!-- Botões de Ação Rápida -->
-          <div class="hero-cta reveal reveal-delay-3">
-            <a href="#agendamento" class="btn btn-gold">
-              <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>
-              <span>Agendar no WhatsApp</span>
-            </a>
-            <a href="#servicos" class="btn btn-outline">
-              <i class="fa-solid fa-scissors" aria-hidden="true"></i>
-              <span>Ver Serviços & Valores</span>
-            </a>
-          </div>
-
-
-        <!-- Mídia Visual / Card Estilo Framer -->
-        <div class="hero-media reveal reveal-delay-2">
-          <div class="hero-card-wrapper">
-            <div class="hero-main-card">
-              <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" alt="Interior e atendimento da Ax Barbearia Penha" class="hero-img" width="440" height="520">
-              <div class="hero-card-overlay">
-                <h4>AX BARBEARIA</h4>
-                <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Ao lado do Metrô Guilhermina - Penha</p>
-              </div>
-            </div>
+  <!-- ===================== 2. A BARBEARIA ===================== -->
+  <section class="section" id="sobre" aria-labelledby="sobreTitle">
+    <div class="container about-grid">
+      <div class="about-photo">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80" alt="Cadeiras de barbeiro em um salão" loading="lazy" width="500" height="560">
+        <span class="about-stamp">AX<small>Penha · SP</small></span>
+      </div>
+      <div>
+        <p class="kicker">A barbearia</p>
+        <h2 id="sobreTitle" data-razor>Sem enrolação.<br><span class="gold">Com capricho.</span></h2>
+        <p>A gente escuta o que você quer, olha o formato do rosto e o jeito que o cabelo cresce, e só então liga a máquina. O degradê é limpo, o contorno é na navalha e a barba sai alinhada.</p>
+        <p>Seu horário é seu. Marque pelo site e chegue na hora.</p>
+        <ul class="features">
+          <li><i class="fa-solid fa-clock" aria-hidden="true"></i><span><strong>Hora marcada</strong>Sua cadeira reservada.</span></li>
+          <li><i class="fa-solid fa-credit-card" aria-hidden="true"></i><span><strong>Pague como quiser</strong>Pix, crédito, débito ou dinheiro.</span></li>
+          <li><i class="fa-solid fa-pump-soap" aria-hidden="true"></i><span><strong>Produto bom</strong>Óleo, pomada e tônico selecionados.</span></li>
+          <li><i class="fa-solid fa-train-subway" aria-hidden="true"></i><span><strong>Fácil de chegar</strong>Do lado do metrô.</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       SEÇÃO 2: LETREIRO INFINITO (INFINITE MARQUEE)
-       ========================================================================== -->
-  <div class="marquee-section" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-content">
-        <div class="marquee-item">CORTE MASCULINO <span class="dot"></span></div>
-        <div class="marquee-item">BARBA COMPLETA COM TOALHA QUENTE <span class="dot"></span></div>
-        <div class="marquee-item">COMBO CORTE + BARBA <span class="dot"></span></div>
-        <div class="marquee-item">SOBRANCELHA NA NAVALHA <span class="dot"></span></div>
-        <div class="marquee-item">PIGMENTAÇÃO DE BARBA <span class="dot"></span></div>
-        <div class="marquee-item">AO LADO DO METRÔ GUILHERMINA <span class="dot"></span></div>
-      </div>
-      <div class="marquee-content">
-        <div class="marquee-item">CORTE MASCULINO <span class="dot"></span></div>
-        <div class="marquee-item">BARBA COMPLETA COM TOALHA QUENTE <span class="dot"></span></div>
-        <div class="marquee-item">COMBO CORTE + BARBA <span class="dot"></span></div>
-        <div class="marquee-item">SOBRANCELHA NA NAVALHA <span class="dot"></span></div>
-        <div class="marquee-item">PIGMENTAÇÃO DE BARBA <span class="dot"></span></div>
-        <div class="marquee-item">AO LADO DO METRÔ GUILHERMINA <span class="dot"></span></div>
-      </div>
-    </div>
-  </div>
+  <div class="razor-divider" aria-hidden="true"><span class="pole pole--wide"></span></div>
 
-  <!-- ==========================================================================
-       SEÇÃO 3: SOBRE / A EXPERIÊNCIA AX BARBEARIA
-       ========================================================================== -->
-  <section class="about" id="sobre" aria-labelledby="aboutSectionTitle">
+  <!-- ===================== 3. SERVIÇOS ===================== -->
+  <section class="section section-alt" id="servicos" aria-labelledby="servTitle">
     <div class="container">
-      <div class="about-grid">
-        
-        <!-- Bloco Visual com Selo de Experiência -->
-        <div class="about-visual reveal">
-          <div class="about-img-box">
-            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80" alt="Espaço clássico e cadeiras de barbeiro na Ax Barbearia" width="500" height="480">
-          </div>
-          <div class="about-badge-exp">
-            <div class="num">AX</div>
-            <div class="lbl">EXCELÊNCIA & ESTILO</div>
-          </div>
-        </div>
-
-        <!-- Descrição e Diferenciais da Barbearia -->
-        <div class="about-text">
-          <div class="sub-tag reveal">Sobre a Barbearia</div>
-          <h2 class="reveal reveal-delay-1" id="aboutSectionTitle">
-            Um ambiente feito para quem valoriza a sua <span class="title-gold">melhor versão</span>
-          </h2>
-          <p class="reveal reveal-delay-2">
-            A <strong>Ax Barbearia (Unidade Penha)</strong> nasceu com o propósito de redefinir o conceito de barbearia tradicional na Zona Leste. Unimos a precisão milimétrica da navalha às técnicas contemporâneas de visagismo masculino.
-          </p>
-          <p class="reveal reveal-delay-3">
-            Em nosso espaço, você desfruta de uma atmosfera acolhedora, climatizada e reservada. Seja para relaxar após um dia intenso de trabalho ou para renovar o visual para aquele momento especial, garantimos pontualidade e satisfação absoluta.
-          </p>
-
-          <!-- Grid de Diferenciais -->
-          <div class="features-list reveal reveal-delay-4">
-            
-            <!-- Diferencial 1: Pontualidade -->
-            <div class="feature-item">
-              <div class="feature-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
-              <div class="feature-info">
-                <h4>Pontualidade Rigorosa</h4>
-                <p>Respeito total ao seu tempo e agenda.</p>
-              </div>
-            </div>
-
-            <!-- Diferencial 2: Pagamentos -->
-            <div class="feature-item">
-              <div class="feature-icon"><i class="fa-solid fa-credit-card" aria-hidden="true"></i></div>
-              <div class="feature-info">
-                <h4>Diversas Formas de Pagamento</h4>
-                <p>Pix, cartões de crédito, débito e dinheiro.</p>
-              </div>
-            </div>
-
-            <!-- Diferencial 3: Cosméticos de Elite -->
-            <div class="feature-item">
-              <div class="feature-icon"><i class="fa-solid fa-pump-soap" aria-hidden="true"></i></div>
-              <div class="feature-info">
-                <h4>Cosméticos de Elite</h4>
-                <p>Óleos, pomadas e tônicos selecionados.</p>
-              </div>
-            </div>
-
-            <!-- Diferencial 4: Localização Fácil -->
-            <div class="feature-item">
-              <div class="feature-icon"><i class="fa-solid fa-train-subway" aria-hidden="true"></i></div>
-              <div class="feature-info">
-                <h4>Local de Fácil Acesso</h4>
-                <p>Ao lado do metrô Guilhermina.</p>
-              </div>
-            </div>
-
-          </div>
-
-          <a href="#agendamento" class="btn btn-gold reveal reveal-delay-4">
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            <span>Vivencie essa Experiência</span>
-          </a>
-        </div>
-
+      <header class="section-head">
+        <p class="kicker">Serviços e preços</p>
+        <h2 id="servTitle" data-razor>Escolha o que <span class="gold">vai fazer</span></h2>
+        <p>Toque em um serviço para já cair no agendamento.</p>
+      </header>
+      <div class="price-list" id="priceList" data-stagger></div>
+      <div class="chemicals">
+        <h3 class="group-title">Químicas <small>valores sob consulta</small></h3>
+        <ul id="chemicals"></ul>
+        <a class="btn btn-ghost" data-wa="Olá! Quero saber o valor de uma química." href="https://wa.me/5511948568716" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar valor</a>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       SEÇÃO 4: SERVIÇOS & TABELA DE PREÇOS (FORMATO EM LISTA - IMAGEM OFICIAL)
-       ========================================================================== -->
-  <section class="services" id="servicos" aria-labelledby="servicesTitle">
+  <!-- ===================== 4. CLUBE AX ===================== -->
+  <section class="section" id="clube" aria-labelledby="clubTitle">
     <div class="container">
-      
-      <!-- Cabeçalho da Seção de Serviços -->
-      <div class="section-header reveal">
-        <div class="sub-tag">Menu de Serviços</div>
-        <h2 id="servicesTitle">Tabela de <span class="title-gold">Cortes & Procedimentos</span></h2>
-        <p>Clique em qualquer procedimento para agendar instantaneamente o seu horário.</p>
-      </div>
+      <header class="section-head">
+        <p class="kicker">Clube de assinatura</p>
+        <h2 id="clubTitle" data-razor>Preço fechado por <span class="gold">30 dias</span></h2>
+        <p>Assine, a barbearia confirma o pagamento e o benefício passa a valer no agendamento.</p>
+      </header>
+      <div class="plans" id="plans" data-stagger></div>
 
-      <!-- Container da Lista de Preços -->
-      <div class="price-list-wrapper reveal">
-        
-        <!-- Item 1: Corte masculino -->
-        <div class="price-item" onclick="selectServiceForBooking('corte')" role="button" tabindex="0" aria-label="Agendar Corte masculino por R$ 45">
-          <div class="price-item-info">
-            <h3 class="price-item-title">Corte masculino</h3>
-            <p class="price-item-desc">Tesoura e máquina, com acabamento na navalha</p>
-          </div>
-          <div class="price-item-value">
-            <span>R$ 45</span>
-            <span class="price-item-action">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </div>
+      <form class="panel subscribe" id="subscribeForm" novalidate>
+        <h3>Assinar um plano</h3>
+        <div class="form-grid">
+          <label>Nome completo<input id="subName" autocomplete="name" required maxlength="80"></label>
+          <label>WhatsApp com DDD<input id="subPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required maxlength="20"></label>
+          <label>CPF ou e-mail<input id="subDoc" required maxlength="80"></label>
+          <label>Plano<select id="subPlan"></select></label>
         </div>
+        <p class="hint">O CPF é guardado mascarado. A assinatura fica como “aguardando pagamento” até a barbearia ativar.</p>
+        <button class="btn btn-gold btn-pole" type="submit">Pedir assinatura</button>
+        <div class="feedback" id="subFeedback" role="status"></div>
+      </form>
+    </div>
+  </section>
 
-        <!-- Item 2: Barba completa -->
-        <div class="price-item" onclick="selectServiceForBooking('barba')" role="button" tabindex="0" aria-label="Agendar Barba completa por R$ 35">
-          <div class="price-item-info">
-            <h3 class="price-item-title">Barba completa</h3>
-            <p class="price-item-desc">Toalha quente, navalha e finalização</p>
-          </div>
-          <div class="price-item-value">
-            <span>R$ 35</span>
-            <span class="price-item-action">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </div>
+  <div class="razor-divider" aria-hidden="true"><span class="pole pole--wide"></span></div>
+
+  <!-- ===================== 5. AGENDAMENTO ===================== -->
+  <section class="section section-alt" id="agendamento" aria-labelledby="bookTitle">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">Agendamento</p>
+        <h2 id="bookTitle" data-razor>Marque sua <span class="gold">cadeira</span></h2>
+        <p>Escolha, confirme e envie o resumo no WhatsApp da barbearia.</p>
+      </header>
+      <form class="panel booking" id="bookingForm" novalidate>
+        <div>
+          <label>Serviço<select id="bookService"></select></label>
+          <label>Data<input type="date" id="bookDate" required></label>
+          <p class="field-label">Horários <small id="dayNote"></small></p>
+          <div class="slots" id="slots" role="group" aria-label="Horários disponíveis"></div>
         </div>
-
-        <!-- Item 3: Combo corte + barba -->
-        <div class="price-item" onclick="selectServiceForBooking('combo')" role="button" tabindex="0" aria-label="Agendar Combo corte mais barba por R$ 70">
-          <div class="price-item-info">
-            <h3 class="price-item-title">Combo corte + barba</h3>
-            <p class="price-item-desc">O ritual completo em uma única sessão</p>
-          </div>
-          <div class="price-item-value">
-            <span>R$ 70</span>
-            <span class="price-item-action">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </div>
+        <div>
+          <label>WhatsApp com DDD<input id="bookPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required maxlength="20"></label>
+          <label>Nome<input id="bookName" autocomplete="name" required maxlength="80"></label>
+          <!-- Aparece quando o telefone é de um assinante (ver booking.js) -->
+          <div class="member" id="memberBox" aria-live="polite" hidden></div>
+          <label>Observação (opcional)<input id="bookNotes" maxlength="140" placeholder="Ex.: degradê baixo"></label>
+          <dl class="summary">
+            <div><dt>Serviço</dt><dd id="sumService">-</dd></div>
+            <div><dt>Quando</dt><dd id="sumWhen">Escolha um horário</dd></div>
+            <div class="total"><dt>Valor</dt><dd id="sumPrice">-</dd></div>
+          </dl>
+          <button class="btn btn-gold btn-pole btn-block" type="submit"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Confirmar agendamento</button>
+          <div class="feedback" id="bookFeedback" role="status"></div>
         </div>
+      </form>
+    </div>
+  </section>
 
-        <!-- Item 4: Sobrancelha na navalha -->
-        <div class="price-item" onclick="selectServiceForBooking('sobrancelha')" role="button" tabindex="0" aria-label="Agendar Sobrancelha na navalha por R$ 20">
-          <div class="price-item-info">
-            <h3 class="price-item-title">Sobrancelha na navalha</h3>
-            <p class="price-item-desc">Design e alinhamento</p>
-          </div>
-          <div class="price-item-value">
-            <span>R$ 20</span>
-            <span class="price-item-action">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </div>
-        </div>
-
-        <!-- Item 5: Pigmentação de barba -->
-        <div class="price-item" onclick="selectServiceForBooking('pigmentacao')" role="button" tabindex="0" aria-label="Agendar Pigmentação de barba por R$ 40">
-          <div class="price-item-info">
-            <h3 class="price-item-title">Pigmentação de barba</h3>
-            <p class="price-item-desc">Uniformiza falhas e realça o contorno</p>
-          </div>
-          <div class="price-item-value">
-            <span>R$ 40</span>
-            <span class="price-item-action">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </div>
-        </div>
-
-        <!-- Rodapé do Quadro de Preços -->
-        <div class="price-list-footer">
-          <a href="#agendamento" class="btn btn-gold">
-            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
-            <span>Ir para Agendamento Completo</span>
-          </a>
-        </div>
-
+  <!-- ===================== 6. GALERIA ===================== -->
+  <section class="section" id="galeria" aria-labelledby="galTitle">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">Referências de estilo</p>
+        <h2 id="galTitle" data-razor>Pra chegar já <span class="gold">sabendo</span></h2>
+      </header>
+      <!-- Fotos ilustrativas (banco de imagens). Troque por fotos reais da barbearia. -->
+      <div class="gallery" data-stagger>
+        <figure><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=80" alt="Corte com degradê" loading="lazy" width="340" height="420"><figcaption>Fade High Precision</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80" alt="Barba com toalha quente" loading="lazy" width="340" height="420"><figcaption>Barba Terapia Ritual</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80" alt="Corte clássico na tesoura" loading="lazy" width="340" height="420"><figcaption>Corte Clássico Executivo</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1517832606589-7629c3395909?auto=format&fit=crop&w=700&q=80" alt="Desenho de barba" loading="lazy" width="340" height="420"><figcaption>Design &amp; Pigmentação</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       SEÇÃO 5: AGENDAMENTO ONLINE & WHATSAPP
-       ========================================================================== -->
-  <section class="booking-section" id="agendamento" aria-labelledby="bookingSectionTitle">
+  <!-- ===================== 7. AVALIAÇÕES ===================== -->
+  <section class="section section-alt" id="avaliacoes" aria-labelledby="revTitle">
     <div class="container">
-      
-      <!-- Cabeçalho do Agendamento -->
-      <div class="section-header reveal">
-        <div class="sub-tag">Agendamento Online</div>
-        <h2 id="bookingSectionTitle">Escolha Seu Dia e <span class="title-gold">Horário</span></h2>
-        <p>Preencha os dados abaixo. O sistema preparará a sua solicitação com envio direto para o WhatsApp da barbearia.</p>
-      </div>
-
-      <!-- Caixa Principal do Formulário -->
-      <div class="booking-wrapper reveal">
-        <form id="bookingForm" novalidate>
-          <div class="booking-grid">
-            
-            <!-- Coluna da Esquerda: Serviços, Data e Slots de Horário -->
-            <div>
-              <div class="form-group">
-                <label for="bookService"><i class="fa-solid fa-scissors" aria-hidden="true"></i> Selecione o Serviço</label>
-                <select id="bookService" class="form-control" required>
-                  <option value="corte" data-price="R$ 45">Corte masculino (R$ 45)</option>
-                  <option value="barba" data-price="R$ 35">Barba completa (R$ 35)</option>
-                  <option value="combo" data-price="R$ 70" selected>Combo corte + barba (R$ 70)</option>
-                  <option value="sobrancelha" data-price="R$ 20">Sobrancelha na navalha (R$ 20)</option>
-                  <option value="pigmentacao" data-price="R$ 40">Pigmentação de barba (R$ 40)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="bookDate"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Escolha a Data</label>
-                <input type="date" id="bookDate" class="form-control" required>
-              </div>
-
-              <div class="form-group">
-                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
-                  <label style="margin-bottom: 0;"><i class="fa-regular fa-clock" aria-hidden="true"></i> Horários Disponíveis</label>
-                  <span id="scheduleDayNote" style="font-size: 0.75rem; color: var(--gold-light); font-weight: 500;"></span>
-                </div>
-                <div class="slots-container" id="clientSlotsContainer">
-                  <!-- Horários gerados dinamicamente de acordo com o dia selecionado -->
-                </div>
-              </div>
-            </div>
-
-            <!-- Coluna da Direita: Dados do Cliente e Resumo -->
-            <div>
-              <div class="form-group">
-                <label for="clientName"><i class="fa-regular fa-user" aria-hidden="true"></i> Seu Nome Completo</label>
-                <input type="text" id="clientName" class="form-control" placeholder="Ex: Lucas Silva" required>
-              </div>
-
-              <div class="form-group">
-                <label for="clientNotes"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i> Observações (Opcional)</label>
-                <input type="text" id="clientNotes" class="form-control" placeholder="Ex: Quero degradê navalhado bem baixo, etc.">
-              </div>
-
-              <!-- Cartão de Resumo em Tempo Real -->
-              <div class="booking-summary-box">
-                <h4 style="font-family: var(--font-serif); font-size: 1.05rem; margin-bottom: 14px; color: var(--gold-light);">
-                  <i class="fa-solid fa-receipt" aria-hidden="true"></i> Resumo do Agendamento
-                </h4>
-                <div class="summary-row">
-                  <span class="summary-label">Serviço:</span>
-                  <span class="summary-val" id="sumService">Combo corte + barba</span>
-                </div>
-                <div class="summary-row">
-                  <span class="summary-label">Data:</span>
-                  <span class="summary-val" id="sumDate">Hoje</span>
-                </div>
-                <div class="summary-row">
-                  <span class="summary-label">Horário:</span>
-                  <span class="summary-val" id="sumTime">09:00</span>
-                </div>
-                <div class="summary-row">
-                  <span class="summary-label">Valor Estimado:</span>
-                  <span class="summary-val gold" id="sumPrice">R$ 70</span>
-                </div>
-              </div>
-
-              <!-- Botão de Confirmação e Redirecionamento -->
-              <button type="submit" class="btn btn-gold btn-book-submit">
-                <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;" aria-hidden="true"></i>
-                <span>Confirmar e Enviar via WhatsApp</span>
-              </button>
-            </div>
-
-          </div>
-        </form>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       SEÇÃO 6: GALERIA DE FOTOS / ESTILOS
-       ========================================================================== -->
-  <section class="gallery-section" id="galeria" aria-labelledby="galleryTitle">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="sub-tag">Nosso Trabalho</div>
-        <h2 id="galleryTitle">Galeria de Estilos & <span class="title-gold">Transformações</span></h2>
-        <p>Confira alguns dos cortes e acabamentos de barba realizados na Ax Barbearia.</p>
-      </div>
-
-      <div class="gallery-grid">
-        <!-- Foto 1 -->
-        <div class="gallery-item reveal reveal-delay-1">
-          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=80" alt="Corte de cabelo masculino com degradê na Ax Barbearia" loading="lazy" width="340" height="340">
-          <div class="gallery-overlay">
-            <h4>Fade High Precision</h4>
-            <p>Degradê navalhado e textura superior</p>
-          </div>
-        </div>
-
-        <!-- Foto 2 -->
-        <div class="gallery-item reveal reveal-delay-2">
-          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80" alt="Sessão de barboterapia com toalha quente na Penha" loading="lazy" width="340" height="340">
-          <div class="gallery-overlay">
-            <h4>Barba Terapia Ritual</h4>
-            <p>Toalha aquecida e desenho linear</p>
-          </div>
-        </div>
-
-        <!-- Foto 3 -->
-        <div class="gallery-item reveal reveal-delay-3">
-          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80" alt="Corte masculino clássico na tesoura" loading="lazy" width="340" height="340">
-          <div class="gallery-overlay">
-            <h4>Corte Clássico Executivo</h4>
-            <p>Elegância atemporal na tesoura</p>
-          </div>
-        </div>
-
-        <!-- Foto 4 -->
-        <div class="gallery-item reveal reveal-delay-4">
-          <img src="https://images.unsplash.com/photo-1517832606589-7629c3395909?auto=format&fit=crop&w=700&q=80" alt="Design e pigmentação de barba masculina" loading="lazy" width="340" height="340">
-          <div class="gallery-overlay">
-            <h4>Design & Pigmentação</h4>
-            <p>Contorno nítido e visual marcante</p>
-          </div>
-        </div>
+      <header class="section-head">
+        <p class="kicker">Avaliações</p>
+        <h2 id="revTitle" data-razor>Quem sentou, <span class="gold">voltou</span></h2>
+      </header>
+      <div class="reviews" data-stagger>
+        <blockquote><span class="stars" aria-label="5 estrelas">★★★★★</span><p>"Melhor barbearia da Penha sem dúvidas! Fica pertinho do metrô Guilhermina, atendimento nota mil, pontualidade no agendamento e o corte com degradê navalhado ficou perfeito."</p><cite>Matheus Santana<small>Avaliação no Google Maps</small></cite></blockquote>
+        <blockquote><span class="stars" aria-label="5 estrelas">★★★★★</span><p>"A barboterapia é fantástica. A toalha quente e os produtos deixam a pele lisa sem irritar em nada. O ambiente tem muito bom gosto e a facilidade de pagar no Pix/Cartão ajuda muito."</p><cite>Rodrigo Carvalho<small>Cliente frequente</small></cite></blockquote>
+        <blockquote><span class="stars" aria-label="5 estrelas">★★★★★</span><p>"Sempre faço o Combo Ax (corte + barba). Saio renovado! O sistema de agendar e falar direto no WhatsApp facilita demais a vida. Recomendo de olhos fechados na região."</p><cite>Gabriel Almeida<small>Avaliação no Google Maps</small></cite></blockquote>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       SEÇÃO 7: DEPOIMENTOS & AVALIAÇÕES 5 ESTRELAS
-       ========================================================================== -->
-  <section class="reviews-section" id="avaliacoes" aria-labelledby="reviewsTitle">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="sub-tag">Depoimentos</div>
-        <h2 id="reviewsTitle">O Que Dizem Nossos <span class="title-gold">Clientes</span></h2>
-        <p>A satisfação de quem confia no atendimento e profissionalismo da Ax Barbearia.</p>
-      </div>
-
-      <div class="reviews-grid">
-        <!-- Depoimento 1 -->
-        <div class="review-card reveal reveal-delay-1">
-          <div class="review-stars">
-            <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
-          </div>
-          <p class="review-text">
-            "Melhor barbearia da Penha sem dúvidas! Fica pertinho do metrô Guilhermina, atendimento nota mil, pontualidade no agendamento e o corte com degradê navalhado ficou perfeito."
-          </p>
-          <div class="reviewer-meta">
-            <div class="reviewer-avatar">MS</div>
-            <div class="reviewer-info">
-              <h5>Matheus Santana</h5>
-              <span>Avaliação no Google Maps</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Depoimento 2 -->
-        <div class="review-card reveal reveal-delay-2">
-          <div class="review-stars">
-            <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
-          </div>
-          <p class="review-text">
-            "A barboterapia é fantástica. A toalha quente e os produtos deixam a pele lisa sem irritar em nada. O ambiente tem muito bom gosto e a facilidade de pagar no Pix/Cartão ajuda muito."
-          </p>
-          <div class="reviewer-meta">
-            <div class="reviewer-avatar">RC</div>
-            <div class="reviewer-info">
-              <h5>Rodrigo Carvalho</h5>
-              <span>Cliente Frequente</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Depoimento 3 -->
-        <div class="review-card reveal reveal-delay-3">
-          <div class="review-stars">
-            <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
-          </div>
-          <p class="review-text">
-            "Sempre faço o Combo Ax (corte + barba). Saio renovado! O sistema de agendar e falar direto no WhatsApp facilita demais a vida. Recomendo de olhos fechados na região."
-          </p>
-          <div class="reviewer-meta">
-            <div class="reviewer-avatar">GA</div>
-            <div class="reviewer-info">
-              <h5>Gabriel Almeida</h5>
-              <span>Avaliação no Google Maps</span>
-            </div>
-          </div>
+  <!-- ===================== 8. LOCALIZAÇÃO ===================== -->
+  <section class="section" id="localizacao" aria-labelledby="locTitle">
+    <div class="container location panel">
+      <div>
+        <p class="kicker">Onde estamos</p>
+        <h2 id="locTitle" data-razor>Do lado do <span class="gold">metrô</span></h2>
+        <p><strong>Endereço</strong><br>Ao lado do Metrô Guilhermina, Penha de França, São Paulo - SP</p>
+        <p><strong>Funcionamento</strong><br>Quarta a sexta: 10:30 às 20:30<br>Sábado: 9h às 17h<br>Domingo a terça: fechado</p>
+        <p><strong>WhatsApp</strong><br>(11) 94856-8716</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="https://maps.app.goo.gl/Qq7guWSfkcZFBgSc9" target="_blank" rel="noopener noreferrer">Como chegar</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/axbarbeariastudio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
         </div>
       </div>
+      <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14633.99120786591!2d-46.5204986!3d-23.5278026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5f2f752da49d%3A0x2afa7ae704f67dbb!2sAx%20Barbearia!5e0!3m2!1spt-BR!2sbr!4v1710358000000!5m2!1spt-BR!2sbr" title="Mapa da AX Barbearia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
   </section>
+  </main>
 
-  <!-- ==========================================================================
-       SEÇÃO 8: LOCALIZAÇÃO & MAPA (UNIDADE PENHA / METRÔ GUILHERMINA)
-       ========================================================================== -->
-  <section class="location-section" id="localizacao" aria-labelledby="locationTitle">
-    <div class="container">
-      <div class="location-box reveal">
-        
-        <!-- Informações de Acesso e Endereço -->
-        <div class="location-details">
-          <div class="sub-tag">Onde Estamos</div>
-          <h3 id="locationTitle">Ax Barbearia - <span class="title-gold">Unidade Penha</span></h3>
-          
-          <div class="info-row">
-            <div class="info-icon"><i class="fa-solid fa-train-subway" aria-hidden="true"></i></div>
-            <div class="info-content">
-              <h4>Local de Fácil Acesso</h4>
-              <p>Ao lado do metrô Guilhermina - Penha de França, São Paulo - SP.<br>Conveniência máxima e transporte rápido.</p>
-            </div>
-          </div>
-
-          <div class="info-row">
-            <div class="info-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
-            <div class="info-content">
-              <h4>Horário de Funcionamento</h4>
-              <p>Quarta a Sexta: 10:30 às 20:30<br>Sábado: 09:00 às 17:00<br>Domingo a Terça: Fechado</p>
-            </div>
-          </div>
-
-          <div class="info-row">
-            <div class="info-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div>
-            <div class="info-content">
-              <h4>WhatsApp Direto</h4>
-              <p>(11) 94856-8716 • Agendamentos com confirmação imediata.</p>
-            </div>
-          </div>
-
-          <!-- Botões de Ação para Rotas e Redes -->
-          <div style="margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap;">
-            <a href="https://maps.app.goo.gl/Qq7guWSfkcZFBgSc9" target="_blank" rel="noopener noreferrer" class="btn btn-gold" title="Abrir localização no Google Maps">
-              <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>
-              <span>Como Chegar (Google Maps)</span>
-            </a>
-            <a href="https://www.instagram.com/axbarbeariastudio?stkn=MWMyZDdxZzQzYmV3ZQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn btn-outline" title="Visitar perfil da Ax Barbearia no Instagram">
-              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-              <span>Ver Instagram</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Iframe do Mapa Interativo com Tema Escuro -->
-        <div class="location-map-wrapper">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14633.99120786591!2d-46.5204986!3d-23.5278026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5f2f752da49d%3A0x2afa7ae704f67dbb!2sAx%20Barbearia!5e0!3m2!1spt-BR!2sbr!4v1710358000000!5m2!1spt-BR!2sbr" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Localização da Ax Barbearia no Google Maps">
-          </iframe>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       RODAPÉ / FOOTER (COM CRÉDITO BRUNO CARVALHO LINKEDIN)
-       ========================================================================== -->
+  <!-- ===================== RODAPÉ ===================== -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        
-        <!-- Identidade e Missão -->
-        <div class="footer-brand">
-          <div class="logo-link">
-            <img src="assets/images/logo.png" alt="Ax Barbearia" class="logo-img" width="54" height="54">
-            <div class="logo-text">
-              <span class="logo-brand">Ax Barbearia</span>
-              <span class="logo-branch">UNIDADE PENHA</span>
-            </div>
-          </div>
-          <p>O refúgio do homem de bom gosto. Cuidados estéticos masculinos com atendimento personalizado, ambiente de alto padrão e ao lado do metrô Guilhermina.</p>
-        </div>
-
-        <!-- Links Rápidos -->
-        <div class="footer-col">
-          <h4>Navegação</h4>
-          <ul>
-            <li><a href="#inicio">Início</a></li>
-            <li><a href="#sobre">A Barbearia</a></li>
-            <li><a href="#servicos">Serviços & Preços</a></li>
-            <li><a href="#galeria">Galeria</a></li>
-            <li><a href="#agendamento">Agendamento</a></li>
-            <li><a href="admin.html" style="color: var(--gold-light);"><i class="fa-solid fa-lock"></i> Painel do Barbeiro</a></li>
-          </ul>
-        </div>
-
-        <!-- Lista de Serviços no Rodapé -->
-        <div class="footer-col">
-          <h4>Serviços</h4>
-          <ul>
-            <li><a href="#servicos">Corte Masculino</a></li>
-            <li><a href="#servicos">Barba Completa</a></li>
-            <li><a href="#servicos">Combo Corte + Barba</a></li>
-            <li><a href="#servicos">Sobrancelha na Navalha</a></li>
-            <li><a href="#servicos">Pigmentação de Barba</a></li>
-          </ul>
-        </div>
-
-        <!-- Canais de Contato -->
-        <div class="footer-col">
-          <h4>Conecte-se</h4>
-          <ul>
-            <li><a href="https://www.instagram.com/axbarbeariastudio?stkn=MWMyZDdxZzQzYmV3ZQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @axbarbeariastudio</a></li>
-            <li><a href="https://maps.app.goo.gl/Qq7guWSfkcZFBgSc9" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Google Maps Penha</a></li>
-            <li><a href="https://wa.me/5511948568716" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> (11) 94856-8716</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <!-- Linha Inferior com Copyright e Crédito -->
-      <div class="footer-bottom">
-        <div>&copy; 2026 Ax Barbearia - Todos os direitos reservados. Unidade Penha.</div>
-        <div class="developer-credit">
-          Desenvolvido por 
-          <a href="https://www.linkedin.com/in/bruno-carvalho-silvaa" target="_blank" rel="noopener noreferrer" class="developer-link" title="Visitar perfil de Bruno Carvalho no LinkedIn">
-            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-            <span>Bruno Carvalho</span>
-          </a>
-        </div>
-      </div>
-
+    <div class="container footer-grid">
+      <div class="brand"><img src="assets/images/logo.png" alt="" width="48" height="48"><span><strong>AX Barbearia</strong><small>Unidade Penha</small></span></div>
+      <p>Quarta a sábado, com hora marcada.<br><a href="admin.html">Área do barbeiro</a></p>
+      <p>Desenvolvido por <a href="https://www.linkedin.com/in/bruno-carvalho-silvaa" target="_blank" rel="noopener noreferrer">Bruno Carvalho</a></p>
     </div>
   </footer>
 
-  <!-- ==========================================================================
-       BOTÕES FLUTUANTES FIXOS (WHATSAPP & INSTAGRAM)
-       ========================================================================== -->
-  <div class="floating-actions" aria-label="Ações Rápidas de Contato">
-    
-    <!-- Botão Flutuante: Instagram Oficial -->
-    <a href="https://www.instagram.com/axbarbeariastudio?stkn=MWMyZDdxZzQzYmV3ZQ%3D%3D&utm_source=qr" 
-       target="_blank" 
-       rel="noopener noreferrer"
-       class="float-btn float-btn-ig" 
-       title="Siga a Ax Barbearia no Instagram">
-      <div class="float-btn-icon">
-        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-      </div>
-      <span class="float-label">@axbarbeariastudio</span>
-    </a>
+  <!-- Botões laterais: Instagram à esquerda, WhatsApp à direita -->
+  <a class="float-btn float-btn--ig" href="https://www.instagram.com/axbarbeariastudio" target="_blank" rel="noopener noreferrer" aria-label="Instagram da AX Barbearia"><span class="shine"></span><i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="tip">Instagram</span></a>
+  <a class="float-btn float-btn--wa" href="https://wa.me/5511948568716" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp"><span class="shine"></span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="tip">WhatsApp</span></a>
 
-    <!-- Botão Flutuante: WhatsApp com Número Oficial 5511948568716 -->
-    <a href="https://wa.me/5511948568716?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Ax%20Barbearia!" 
-       target="_blank" 
-       rel="noopener noreferrer"
-       class="float-btn float-btn-wa" 
-       title="Falar no WhatsApp (11) 94856-8716">
-      <div class="float-btn-icon">
-        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-      </div>
-      <span class="float-label">Agendar Horário</span>
-    </a>
-
-  </div>
-
-  <!-- Script Modular com Comentários Completos -->
-  <script src="assets/js/main.js"></script>
+  <!-- Ordem importa: configuração → regras → dados → telas -->
+  <script src="assets/js/data/config.js"></script>
+  <script src="assets/js/data/catalog.js"></script>
+  <script src="assets/js/core/rules.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/data/demo.js"></script>
+  <script src="assets/js/site/ui.js"></script>
+  <script src="assets/js/site/catalog-view.js"></script>
+  <script src="assets/js/site/booking.js"></script>
+  <script src="assets/js/site/subscribe.js"></script>
 </body>
 </html>

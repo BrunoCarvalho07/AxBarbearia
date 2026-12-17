@@ -1,55 +1,74 @@
 /**
- * Login do painel. ATENÇÃO: é uma trava de tela, não segurança real: em site
- * estático o código é público. Proteção de verdade exige autenticação no servidor.
+ * AX BARBEARIA · PAINEL: acesso por PIN
+ *
+ * O PIN é criado no primeiro acesso e guardado como hash (PBKDF2). Nenhuma
+ * senha fica no código. IMPORTANTE: isto é uma trava de tela, não segurança de
+ * servidor. Com banco de dados online, use a autenticação do provedor.
  */
-window.AXAuth = (() => {
-  const SESSION = 'ax_admin_session_auth', HASH_KEY = 'ax_admin_hash';
+(() => {
+  const A = window.AXAdmin, S = window.AXStore, db = window.AXStorage;
+  const { $ } = window.AXUtils;
+  const SESSION = 'ax_admin_ok';
+  const creating = () => !db.read('pin', null);
+  let attempts = 0;
 
-  // SHA-256 em JS puro: crypto.subtle não existe em páginas http:// fora de localhost.
-  function sha256(text) {
-    const primes = [];
-    for (let n = 2; primes.length < 64; n++) if (primes.every(p => n % p)) primes.push(n);
-    const frac = x => ((x - Math.floor(x)) * 2 ** 32) >>> 0;
-    const K = primes.map(p => frac(Math.cbrt(p)));
-    const H = primes.slice(0, 8).map(p => frac(Math.sqrt(p)));
-    const bytes = [...new TextEncoder().encode(text)], bits = bytes.length * 8;
-    bytes.push(0x80);
-    while (bytes.length % 64 !== 56) bytes.push(0);
-    for (let i = 7; i >= 0; i--) bytes.push(Math.floor(bits / 2 ** (8 * i)) & 255);
-    const rot = (x, n) => (x >>> n) | (x << (32 - n));
-    for (let off = 0; off < bytes.length; off += 64) {
-      const w = [];
-      for (let i = 0; i < 64; i++) {
-        w[i] = i < 16
-          ? bytes.slice(off + i * 4, off + i * 4 + 4).reduce((a, b) => (a << 8) | b, 0)
-          : (w[i - 16] + (rot(w[i - 15], 7) ^ rot(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + w[i - 7] + (rot(w[i - 2], 17) ^ rot(w[i - 2], 19) ^ (w[i - 2] >>> 10))) | 0;
-      }
-      let [a, b, c, d, e, f, g, h] = H;
-      for (let i = 0; i < 64; i++) {
-        const t1 = (h + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
-        const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
-        [a, b, c, d, e, f, g, h] = [(t1 + t2) | 0, a, b, c, (d + t1) | 0, e, f, g];
-      }
-      [a, b, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) >>> 0; });
-    }
-    return H.map(v => v.toString(16).padStart(8, '0')).join('');
+  const hex = bytes => [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
+
+  async function hash(pin, salt) {
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+    return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 150000 }, key, 256));
   }
 
-  const currentHash = () => localStorage.getItem(HASH_KEY) || window.AX_CONFIG.adminHash;
-  const hashOf = (user, pass) => sha256(`${user}:${pass}`);
-  return {
-    isLogged: () => sessionStorage.getItem(SESSION) === 'true',
-    login(user, pass) {
-      const ok = hashOf(user, pass) === currentHash();
-      if (ok) sessionStorage.setItem(SESSION, 'true');
-      return ok;
-    },
-    logout: () => sessionStorage.removeItem(SESSION),
-    change(user, oldPass, newPass) {
-      if (hashOf(user, oldPass) !== currentHash()) throw new Error('Usuário ou senha atual incorretos.');
-      const hash = hashOf(user, newPass);
-      localStorage.setItem(HASH_KEY, hash);
-      return hash;
-    }
-  };
+  async function savePin(pin) {
+    if (!/^\d{6,12}$/.test(pin)) throw new Error('Use de 6 a 12 números.');
+    const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+    db.write('pin', { salt, hash: await hash(pin, salt) });
+  }
+
+  function open() {
+    sessionStorage.setItem(SESSION, '1');
+    $('gate').hidden = true;
+    $('app').hidden = false;
+    A.refresh();
+  }
+
+  function showGate() {
+    $('pinTitle').textContent = creating() ? 'Crie seu PIN' : 'Área do barbeiro';
+    $('pinHint').textContent = creating() ? 'Primeiro acesso: escolha de 6 a 12 números.' : 'Digite o PIN para entrar.';
+    $('pinAgainWrap').hidden = !creating();
+  }
+
+  $('pinForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const pin = $('pin').value, error = $('pinError'), button = e.target.querySelector('button');
+    error.textContent = '';
+    button.disabled = true;
+    try {
+      if (creating()) {
+        if (pin !== $('pinAgain').value) throw new Error('Os dois campos estão diferentes.');
+        await savePin(pin);
+      } else {
+        const saved = db.read('pin', null);
+        if (await hash(pin, saved.salt) !== saved.hash) {
+          // Atraso crescente desestimula tentativa e erro
+          await new Promise(done => setTimeout(done, Math.min(++attempts * 500, 5000)));
+          throw new Error('PIN incorreto.');
+        }
+      }
+      e.target.reset();
+      open();
+    } catch (err) { error.textContent = err.message; }
+    finally { button.disabled = false; }
+  });
+
+  $('newPinForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { await savePin($('newPin').value); e.target.reset(); A.toast('PIN atualizado.'); }
+    catch (error) { A.toast(error.message); }
+  });
+
+  $('logout').addEventListener('click', () => { sessionStorage.removeItem(SESSION); location.reload(); });
+  S.onChange(() => { if (!$('app').hidden) A.refresh(); });
+
+  if (sessionStorage.getItem(SESSION) && !creating()) open(); else showGate();
 })();

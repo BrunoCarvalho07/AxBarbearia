@@ -1,47 +1,59 @@
-/** Cabeçalho, menu mobile, tema, revelação ao rolar e inicialização do site. */
-document.addEventListener('DOMContentLoaded', () => {
-  const $ = id => document.getElementById(id);
-  window.AXRender.init();
-  window.AXBooking.init();
-  window.AXStore.onChange(() => { window.AXRender.all(); window.AXBooking.refresh(); });
-  window.AXChair?.init($('chairCanvas'), $('inicio'));
+/**
+ * AX BARBEARIA · INTERFACE DO SITE
+ * Menu lateral, tema, cabeçalho, progresso de rolagem e animações de entrada.
+ */
+(() => {
+  const { $ } = window.AXUtils;
+  const root = document.documentElement, burger = $('burger'), drawer = $('drawer'), header = $('header');
 
-  // Tema claro/escuro (mesma chave de antes)
-  const readTheme = () => { try { return localStorage.getItem('ax_theme'); } catch { return null; } };
-  const applyTheme = light => { document.body.classList.toggle('light-theme', light); $('themeToggle').textContent = light ? '☀' : '☾'; };
-  applyTheme(readTheme() === 'light');
+  /* ---------- Menu lateral ---------- */
+  function setMenu(open) {
+    root.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    drawer.inert = !open; // menu fechado não recebe foco pelo teclado
+  }
+  burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+  $('drawerBackdrop').addEventListener('click', () => setMenu(false)); // clique fora
+  drawer.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); burger.focus(); } });
+  matchMedia('(min-width: 1121px)').addEventListener('change', () => setMenu(false));
+
+  /* ---------- Tema claro/escuro ---------- */
   $('themeToggle').addEventListener('click', () => {
-    const light = !document.body.classList.contains('light-theme');
-    applyTheme(light);
-    try { localStorage.setItem('ax_theme', light ? 'light' : 'dark'); } catch { /* sem armazenamento */ }
+    const light = root.dataset.theme !== 'light';
+    root.dataset.theme = light ? 'light' : '';
+    try { localStorage.setItem('ax_theme', light ? 'light' : 'dark'); } catch { /* preferência opcional */ }
   });
 
-  const onScroll = () => {
-    $('mainHeader').classList.toggle('scrolled', scrollY > 40);
-    document.body.classList.toggle('past-hero', scrollY > innerHeight * 0.6);
-    const max = document.documentElement.scrollHeight - innerHeight;
+  /* ---------- Rolagem: um único cálculo por quadro ---------- */
+  let waiting = false;
+  function onScroll() {
+    waiting = false;
+    const max = root.scrollHeight - innerHeight;
+    header.classList.toggle('scrolled', scrollY > 20);
     $('scrollProgress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-  };
-  addEventListener('scroll', onScroll, { passive: true });
+  }
+  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  const nav = $('mobileNav'), toggle = $('menuToggle');
-  const setMenu = open => {
-    nav.classList.toggle('open', open);
-    nav.inert = !open;
-    toggle.setAttribute('aria-expanded', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  };
-  setMenu(false);
-  toggle.addEventListener('click', () => setMenu(true));
-  nav.addEventListener('click', e => { if (e.target.closest('a, #mobileNavClose')) setMenu(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  /* ---------- Animações ao entrar na tela ---------- */
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('in');
+    observer.unobserve(entry.target);
+  }), { threshold: .08 });
+  document.querySelectorAll('[data-razor], [data-stagger]').forEach(el => {
+    // Elementos com clip-path fechado não contam como visíveis: observa o pai
+    if (el.hasAttribute('data-razor')) {
+      const proxy = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { el.classList.add('in'); proxy.disconnect(); } });
+      proxy.observe(el.parentElement);
+    } else observer.observe(el);
+  });
 
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-    }), { threshold: 0.08 });
-    reveals.forEach(el => io.observe(el));
-  } else reveals.forEach(el => el.classList.add('in'));
-});
+  /* ---------- Pré-carregamento ---------- */
+  setTimeout(() => $('preloader').classList.add('done'), 450);
+
+  /* ---------- Links de WhatsApp com mensagem pronta ---------- */
+  document.querySelectorAll('[data-wa]').forEach(a => { a.href = window.AXUtils.waLink(window.AX_CONFIG.whatsapp, a.dataset.wa); });
+})();

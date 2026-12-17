@@ -1,0 +1,123 @@
+/* ==========================================================================
+   AX BARBEARIA · BASE (usada pelo site e pelo painel)
+   1. Fontes  2. Variáveis  3. Reset  4. Botões  5. Formulários
+   6. Componentes (barber pole, avisos, etiquetas)  7. Acessibilidade
+   ========================================================================== */
+
+/* 1. Fontes locais (licença SIL OFL, ver assets/vendor/fonts) */
+@font-face { font-family: 'Oswald'; src: url('../vendor/fonts/oswald-latin-wght-normal.woff2') format('woff2'); font-weight: 200 700; font-display: swap; }
+@font-face { font-family: 'Jakarta'; src: url('../vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+
+/* 2. Variáveis */
+:root {
+  --bg: #050B14; --surface: #09101C; --raised: #0D1627;
+  --text: #FFFFFF; --muted: #94A3B8;
+  --gold: #D4AF37; --gold-hi: #F5D77F; --on-gold: #0A0F1A;
+  --line: rgba(255, 255, 255, .08); --line-hi: rgba(212, 175, 55, .28);
+  --ok: #4ADE80; --warn: #FBBF24; --bad: #F87171;
+  --display: 'Oswald', 'Arial Narrow', sans-serif;
+  --body: 'Jakarta', system-ui, sans-serif;
+  --radius: 4px;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --on-gold: #FFFFFF;
+  --bg: #F4F2EE; --surface: #FFFFFF; --raised: #ECE9E2;
+  --text: #141416; --muted: #55555C;
+  --gold: #8A641A; --gold-hi: #6F4F12; --on-gold: #FFFFFF;
+  --line: rgba(0, 0, 0, .1); --line-hi: rgba(0, 0, 0, .24);
+  --ok: #15803D; --warn: #92400E; --bad: #B91C1C;
+  color-scheme: light;
+}
+
+/* 3. Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { background: var(--bg); color: var(--text); font: 400 16px/1.65 var(--body); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+/* Granulado de filme sobre a página (textura, não captura cliques) */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 999; pointer-events: none; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: 1.08; text-transform: uppercase; letter-spacing: .01em; }
+[hidden] { display: none !important; }
+.gold { color: var(--gold); }
+
+/* 4. Botões */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 46px; padding: 0 22px; border: 1px solid var(--line-hi); border-radius: var(--radius);
+  background: transparent; color: var(--text); cursor: pointer; text-decoration: none;
+  font: 500 .92rem var(--display); letter-spacing: .1em; text-transform: uppercase;
+  transition: background .2s, border-color .2s, color .2s, transform .2s;
+}
+.btn:hover { border-color: var(--gold); transform: translateY(-2px); }
+.btn-gold { background: var(--gold); border-color: var(--gold); color: var(--on-gold); font-weight: 600; }
+.btn-gold:hover { background: var(--gold-hi); }
+.btn-ghost:hover { color: var(--gold); }
+.btn-danger:hover { border-color: var(--bad); color: var(--bad); }
+.btn-sm { min-height: 36px; padding: 0 12px; font-size: .78rem; }
+.btn-block { width: 100%; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+/* Faixa de barber pole que corre na base do botão no hover */
+.btn-pole { overflow: hidden; }
+.btn-pole::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; opacity: 0; transition: opacity .2s;
+  background: repeating-linear-gradient(115deg, #B3261E 0 7px, #F4F4F5 7px 14px, #1F4B99 14px 21px, #F4F4F5 21px 28px);
+  background-size: 31px 100%;
+}
+.btn-pole:hover::after, .btn-pole:focus-visible::after { opacity: 1; animation: pole-x .7s linear infinite; }
+@keyframes pole-x { to { background-position: 31px 0; } }
+
+/* 5. Formulários */
+label { display: block; margin-bottom: 16px; font-size: .82rem; font-weight: 600; color: var(--muted); }
+input, select, textarea {
+  display: block; width: 100%; margin-top: 6px; min-height: 46px; padding: 10px 12px;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line-hi); border-radius: var(--radius);
+  font: 400 1rem var(--body);
+}
+input[type="checkbox"], input[type="radio"] { display: inline-block; width: 18px; min-height: 18px; margin: 0; accent-color: var(--gold); }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 4vw, 36px); }
+
+/* 6. Componentes */
+/* Barber pole de vidro com brilho (como na versão 1): tampas douradas, listras girando e halo pulsante */
+.pole-glow {
+  position: relative; display: inline-block; width: 16px; height: 30px; flex: none; overflow: hidden; vertical-align: middle;
+  border-radius: 9px; background: var(--bg); border: 1.5px solid var(--gold-hi);
+  box-shadow: 0 0 14px rgba(212, 175, 55, .75), 0 0 24px rgba(239, 68, 68, .45), 0 0 20px rgba(37, 99, 235, .45);
+  animation: pole-pulse 2.4s ease-in-out infinite alternate;
+}
+.pole-glow::before, .pole-glow::after { content: ''; position: absolute; left: 0; right: 0; height: 4px; z-index: 2; background: linear-gradient(90deg, #AA820A, #F5D77F, #AA820A); }
+.pole-glow::before { top: 0; } .pole-glow::after { bottom: 0; }
+.pole-glow i { position: absolute; inset: -12px -5px; background: repeating-linear-gradient(45deg, #EF4444 0 4px, #fff 4px 8px, #2563EB 8px 12px, #fff 12px 16px); animation: pole-scroll 1s linear infinite; }
+@keyframes pole-scroll { to { transform: translateY(16px); } }
+@keyframes pole-pulse { from { box-shadow: 0 0 10px rgba(212,175,55,.5), 0 0 18px rgba(239,68,68,.3); } to { box-shadow: 0 0 16px rgba(245,215,127,.9), 0 0 28px rgba(239,68,68,.6), 0 0 24px rgba(37,99,235,.6); } }
+
+/* Barber pole em miniatura */
+.pole {
+  display: inline-block; width: 10px; height: 30px; flex: none; border-radius: 6px; border: 1px solid var(--line-hi);
+  background: repeating-linear-gradient(-45deg, #B3261E 0 5px, #F4F4F5 5px 10px, #1F4B99 10px 15px, #F4F4F5 15px 20px);
+  background-size: 100% 28.28px; animation: pole-y 1.2s linear infinite;
+}
+@keyframes pole-y { to { background-position: 0 28.28px; } }
+.pole--wide { width: 74px; height: 8px; background-size: 28.28px 100%; animation-name: pole-wide; }
+@keyframes pole-wide { to { background-position: 28.28px 0; } }
+
+.badge { display: inline-block; padding: 2px 9px; border: 1px solid currentColor; border-radius: 99px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.badge-ok { color: var(--ok); } .badge-warn { color: var(--warn); } .badge-bad { color: var(--bad); } .badge-gold { color: var(--gold); }
+.feedback:not(:empty) { margin-top: 16px; padding: 14px; border-left: 3px solid var(--gold); background: var(--raised); }
+.feedback.error { border-color: var(--bad); }
+.feedback .btn { margin-top: 10px; }
+.hint { font-size: .82rem; color: var(--muted); margin-bottom: 14px; }
+
+/* 7. Acessibilidade */
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.skip-link { position: fixed; left: 8px; top: -80px; z-index: 1000; background: var(--gold); color: var(--on-gold); padding: 10px 14px; }
+.skip-link:focus { top: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

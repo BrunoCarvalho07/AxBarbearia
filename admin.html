@@ -4,206 +4,132 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Painel do Barbeiro | Ax Barbearia - Gestão de Agenda</title>
-
-  <!-- Favicon com o logo oficial da Ax Barbearia -->
-  <link rel="icon" type="image/png" href="assets/images/logo.png">
-  <link rel="apple-touch-icon" href="assets/images/logo.png">
-
-  <!-- Google Fonts: Inter & Cinzel -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome 6 Pro Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
-
-  <!-- Estilos Gerais da Barbearia -->
-  <link rel="stylesheet" href="assets/css/style.css">
-
-  <!-- Estilos Exclusivos do Painel Administrativo -->
+  <title>Área do Barbeiro · AX Barbearia</title>
+  <link rel="icon" href="assets/images/logo.png">
+  <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/admin.css">
+  <script>try { if (localStorage.getItem('ax_theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
 </head>
 <body>
-
-  <!-- ==========================================================================
-       TELA DE LOGIN DO ADMINISTRADOR / CABELEIREIRO (AUTH GATE MODAL)
-       ========================================================================== -->
-  <div class="admin-auth-overlay" id="authOverlay">
-    <div class="admin-login-card">
-      <div class="logo-area">
-        <img src="assets/images/logo.png" alt="Ax Barbearia Logo" class="logo-img" width="80" height="80">
-        <h2>Painel do Barbeiro</h2>
-        <p>Acesso restrito para gestão de horários e agendamentos</p>
-      </div>
-
-      <div class="login-error-msg" id="loginError">
-        <i class="fa-solid fa-triangle-exclamation"></i> Usuário ou senha incorretos!
-      </div>
-
-      <form id="adminLoginForm">
-        <div class="admin-input-group">
-          <label for="adminUser"><i class="fa-solid fa-user-tie"></i> Usuário</label>
-          <div class="admin-input-wrapper">
-            <i class="fa-regular fa-user"></i>
-            <input type="text" id="adminUser" placeholder="Seu usuário de acesso" autocomplete="username" required>
-          </div>
-        </div>
-
-        <div class="admin-input-group">
-          <label for="adminPass"><i class="fa-solid fa-key"></i> Senha de Acesso</label>
-          <div class="admin-input-wrapper">
-            <i class="fa-solid fa-lock"></i>
-            <input type="password" id="adminPass" placeholder="••••••••••••" autocomplete="current-password" required>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-gold btn-login-submit">
-          <i class="fa-solid fa-right-to-bracket"></i> Acessar Painel
-        </button>
-      </form>
-
-      <a href="index.html" class="back-to-site-link">
-        <i class="fa-solid fa-arrow-left"></i> Voltar ao site da barbearia
-      </a>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       BARRA SUPERIOR (HEADER ADMIN)
-       ========================================================================== -->
-  <header class="admin-header">
-    <div class="container admin-header-content">
-      <a href="index.html" class="admin-brand" title="Voltar para a página inicial">
-        <img src="assets/images/logo.png" alt="Ax Barbearia Logo" width="48" height="48">
-        <div>
-          <h1>Ax Barbearia</h1>
-          <span>Painel do Barbeiro • Penha</span>
-        </div>
-      </a>
-
-      <div class="admin-nav-actions">
-        <a href="index.html" class="btn btn-gold" style="padding: 8px 16px; font-size: 0.85rem;" target="_blank" rel="noopener">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver Site
-        </a>
-        <button class="btn-admin-logout" id="btnLogout" title="Sair do painel administrativo">
-          <i class="fa-solid fa-right-from-bracket"></i> Sair
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==========================================================================
-       CONTEÚDO PRINCIPAL DO DASHBOARD
-       ========================================================================== -->
-  <main class="admin-main">
-    <div class="container">
-
-      <!-- Métricas Resumidas -->
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-icon">
-            <i class="fa-regular fa-calendar-check"></i>
-          </div>
-          <div class="metric-info">
-            <h3 id="metricTodayCount">0</h3>
-            <p>Agendamentos Hoje</p>
-          </div>
-        </div>
-
-        <div class="metric-card">
-          <div class="metric-icon">
-            <i class="fa-solid fa-clipboard-list"></i>
-          </div>
-          <div class="metric-info">
-            <h3 id="metricTotalCount">0</h3>
-            <p>Total de Agendamentos</p>
-          </div>
-        </div>
-
-        <div class="metric-card">
-          <div class="metric-icon">
-            <i class="fa-solid fa-ban"></i>
-          </div>
-          <div class="metric-info">
-            <h3 id="metricBlockedCount">0</h3>
-            <p>Horários Bloqueados</p>
-          </div>
-        </div>
-
-        <div class="metric-card">
-          <div class="metric-icon">
-            <i class="fa-solid fa-clock"></i>
-          </div>
-          <div class="metric-info">
-            <h3 id="metricFreeCount">10</h3>
-            <p>Horários Livres na Data</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Grid Principal: Gestor de Horários e Lista de Agendamentos -->
-      <div class="admin-grid">
-
-        <!-- Coluna da Esquerda: Gestão de Horários da Data Selecionada -->
-        <div class="admin-panel-card">
-          <div class="panel-header">
-            <h2 class="panel-title">
-              <i class="fa-regular fa-clock"></i> Grade de Horários
-            </h2>
-            <span style="font-size: 0.8rem; color: var(--gold-light);" id="adminScheduleSubtitle"></span>
-          </div>
-
-          <!-- Controle de Data -->
-          <div class="date-control-bar">
-            <input type="date" id="adminDateSelector">
-            <button class="btn-date-today" id="btnDateToday">
-              <i class="fa-regular fa-calendar"></i> Hoje
-            </button>
-          </div>
-
-          <!-- Grade de 10 Horários Padrão da Ax Barbearia -->
-          <div class="admin-slots-grid" id="adminSlotsContainer">
-            <!-- Renderizado dinamicamente via assets/js/admin.js -->
-          </div>
-        </div>
-
-        <!-- Coluna da Direita: Lista de Agendamentos Cadastrados -->
-        <div class="admin-panel-card">
-          <div class="panel-header">
-            <h2 class="panel-title">
-              <i class="fa-solid fa-list-check"></i> Agendamentos Recebidos
-            </h2>
-            <span style="font-size: 0.8rem; color: var(--gold-light);" id="appointmentListSubtitle">Exibindo todos</span>
-          </div>
-
-          <!-- Filtro rápido de data / status -->
-          <div style="display: flex; gap: 10px; margin-bottom: 16px;">
-            <select id="filterAppointments" class="form-control" style="padding: 8px 12px; font-size: 0.85rem; background: rgba(4,9,17,0.9); border: 1px solid var(--border-gold); color: #fff; border-radius: 8px;">
-              <option value="selectedDate">Apenas data selecionada ao lado</option>
-              <option value="all" selected>Todos os agendamentos</option>
-              <option value="active">Somente Confirmados</option>
-              <option value="cancelled">Somente Cancelados</option>
-            </select>
-          </div>
-
-          <div class="appointments-list" id="appointmentsList">
-            <!-- Renderizado dinamicamente via assets/js/admin.js -->
-          </div>
-        </div>
-
-      </div>
-
-    </div>
+  <!-- ===================== ACESSO POR PIN ===================== -->
+  <main class="gate" id="gate">
+    <form class="panel" id="pinForm" novalidate>
+      <img src="assets/images/logo.png" alt="" width="80" height="80">
+      <h1 id="pinTitle">Área do barbeiro</h1>
+      <p class="hint" id="pinHint"></p>
+      <label>PIN<input type="password" id="pin" inputmode="numeric" autocomplete="current-password" maxlength="12" required></label>
+      <label id="pinAgainWrap" hidden>Repita o PIN<input type="password" id="pinAgain" inputmode="numeric" autocomplete="new-password" maxlength="12"></label>
+      <button class="btn btn-gold btn-block">Entrar</button>
+      <div class="feedback error" id="pinError" role="alert"></div>
+      <a href="index.html">Voltar ao site</a>
+    </form>
   </main>
 
-  <!-- Notificação Toast Flutuante -->
-  <div class="admin-toast" id="adminToast">
-    <i class="fa-solid fa-circle-check" style="color: #4ade80;"></i>
-    <span id="adminToastMsg">Ação realizada com sucesso!</span>
+  <!-- ===================== PAINEL ===================== -->
+  <div id="app" hidden>
+    <header class="top">
+      <strong>AX · Painel</strong>
+      <div><a class="btn btn-sm" href="index.html">Ver site</a> <button class="btn btn-sm" id="logout">Sair</button></div>
+    </header>
+
+    <div class="wrap">
+      <div class="notice" id="demoNotice" hidden>Há dados de demonstração na lista. <button class="btn btn-sm" data-act="remove-demo">Remover exemplos</button></div>
+
+      <!-- Indicadores -->
+      <section class="cards" id="cards" aria-label="Resumo"></section>
+
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="agenda" aria-selected="true">Agenda</button>
+        <button role="tab" data-tab="clientes" aria-selected="false">Clientes</button>
+        <button role="tab" data-tab="precos" aria-selected="false">Preços e planos</button>
+        <button role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
+      </nav>
+
+      <!-- AGENDA -->
+      <section data-panel="agenda">
+        <div class="toolbar">
+          <label>Período<select id="fPeriod"><option value="today">Hoje</option><option value="next">Próximos</option><option value="past">Histórico</option></select></label>
+          <label>Status<select id="fStatus"><option value="">Todos</option><option value="pending">Aguardando</option><option value="confirmed">Confirmado</option><option value="done">Concluído</option><option value="cancelled">Cancelado</option></select></label>
+          <label>Tipo<select id="fType"><option value="">Todos</option><option value="member">Assinante</option><option value="walkin">Avulso</option></select></label>
+          <button class="btn btn-gold" data-act="new-booking">+ Encaixe</button>
+        </div>
+        <div class="list" id="bookings"></div>
+
+        <details class="panel">
+          <summary>Bloquear horários</summary>
+          <label>Data<input type="date" id="blockDate"></label>
+          <p class="hint">Toque para bloquear ou liberar.</p>
+          <div class="chips" id="blockSlots"></div>
+        </details>
+      </section>
+
+      <!-- CLIENTES -->
+      <section data-panel="clientes" hidden>
+        <div class="toolbar">
+          <label class="grow">Buscar por nome ou telefone<input type="search" id="search"></label>
+          <button class="btn btn-gold" data-act="new-client">+ Cliente</button>
+        </div>
+        <div class="list" id="clients"></div>
+      </section>
+
+      <!-- PREÇOS -->
+      <section data-panel="precos" hidden>
+        <form id="priceForm" novalidate>
+          <h2>Serviços</h2>
+          <div class="edit-grid" id="editServices"></div>
+          <h2>Planos do Clube AX</h2>
+          <div class="edit-grid" id="editPlans"></div>
+          <div class="save-bar"><button class="btn btn-gold btn-block">Salvar preços e planos</button></div>
+        </form>
+      </section>
+
+      <!-- AJUSTES -->
+      <section data-panel="ajustes" hidden>
+        <div class="panel">
+          <h2>Publicar preços para todos</h2>
+          <p class="hint">As alterações valem neste navegador. Para os clientes verem, exporte o arquivo e substitua <code>assets/js/data/catalog.js</code> no site publicado.</p>
+          <button class="btn" data-act="export-catalog">Exportar catálogo</button>
+        </div>
+        <div class="panel">
+          <h2>Cópia de segurança</h2>
+          <p class="hint">Baixa clientes, agenda e bloqueios deste navegador. O arquivo tem dados pessoais: guarde em local seguro.</p>
+          <button class="btn" data-act="backup">Baixar backup</button>
+        </div>
+        <form class="panel" id="newPinForm">
+          <h2>Trocar PIN</h2>
+          <label>Novo PIN (6 a 12 números)<input type="password" id="newPin" inputmode="numeric" maxlength="12" autocomplete="new-password"></label>
+          <button class="btn">Salvar PIN</button>
+        </form>
+      </section>
+    </div>
   </div>
 
-  <!-- Script Modular e Separado do Painel -->
-  <script src="assets/js/admin.js"></script>
+  <!-- Janela usada por encaixe, reagendamento e cadastro -->
+  <dialog id="modal">
+    <form id="modalForm" novalidate>
+      <h2 id="modalTitle"></h2>
+      <div id="modalBody"></div>
+      <div class="feedback error" id="modalError" role="alert"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="modalClose">Fechar</button>
+        <button class="btn btn-gold">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="assets/js/data/config.js"></script>
+  <script src="assets/js/data/catalog.js"></script>
+  <script src="assets/js/core/rules.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/data/demo.js"></script>
+  <script src="assets/js/admin/ui.js"></script>
+  <script src="assets/js/admin/agenda.js"></script>
+  <script src="assets/js/admin/clients.js"></script>
+  <script src="assets/js/admin/pricing.js"></script>
+  <script src="assets/js/admin/auth.js"></script>
 </body>
 </html>

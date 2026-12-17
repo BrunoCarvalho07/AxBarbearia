@@ -1,100 +1,177 @@
 /**
- * Estado central. Única camada que lê e grava dados.
- * Hoje usa localStorage (dados por navegador). Para integrar uma API, troque
- * o objeto `db` e carregue os dados antes de renderizar; as ações já são assíncronas.
+ * AX BARBEARIA · CAMADA DE SERVIÇO
+ * Todas as ações do sistema passam por aqui. As gravações são "async" para
+ * que a troca por um banco de dados remoto não exija mudar as telas.
+ *
+ * Coleções: catalog, appointments, blocked_slots, clients
  */
 window.AXStore = (() => {
-  const U = window.AXUtils, S = window.AXSchedule;
-  const KEYS = { catalog: 'ax_catalog', appointments: 'ax_appointments', blocked: 'ax_blocked_slots', subscribers: 'ax_subscribers' };
+  const R = window.AXRules, U = window.AXUtils, db = window.AXStorage, C = window.AX_CONFIG;
   const listeners = new Set();
-
-  const db = {
-    read(key, fallback) {
-      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-      catch (e) { console.error(`Erro ao ler ${key}`, e); return fallback; }
-    },
-    write(key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); }
-      catch (e) { throw new Error('Não foi possível salvar neste navegador (armazenamento bloqueado ou cheio).'); }
-    }
-  };
   const emit = () => listeners.forEach(fn => fn());
   const save = (key, value) => { db.write(key, value); emit(); };
-  window.addEventListener('storage', e => { if (Object.values(KEYS).includes(e.key)) emit(); });
+  db.onExternalChange(emit);
 
-  // ---------- Catálogo ----------
+  /* ---------- Catálogo ---------- */
+
+  /** Usa a edição local do dono; um arquivo publicado mais novo tem prioridade. */
   function catalog() {
-    const published = window.AX_CATALOG, local = db.read(KEYS.catalog, null);
+    const local = db.read('catalog_v4', null), published = window.AX_CATALOG;
     return structuredClone(local && local.updatedAt >= published.updatedAt ? local : published);
   }
-  const saveCatalog = async data => save(KEYS.catalog, { ...data, updatedAt: Date.now() });
+  const saveCatalog = async data => save('catalog_v4', { ...data, updatedAt: Date.now() });
+  const service = id => catalog().services.find(s => s.id === id);
+  const plan = id => catalog().plans.find(p => p.id === id);
 
-  const KINDS = { service: 'services', combo: 'combos', plan: 'plans' };
-  /** Item agendável por "tipo:id". */
-  function findItem(ref, data = catalog()) {
-    const [type, id] = String(ref).split(':');
-    const item = (data[KINDS[type]] || []).find(x => x.id === id);
-    return item ? { ...item, type } : null;
-  }
-  const originalPrice = (combo, data = catalog()) =>
-    combo.items.reduce((sum, id) => sum + (data.services.find(s => s.id === id)?.price || 0), 0);
+  /* ---------- Leitura ---------- */
 
-  // ---------- Agenda ----------
-  /** Converte também os registros do formato antigo do site. */
-  const appointments = () => db.read(KEYS.appointments, []).map(a => ({
+  /** Converte registros da versão 1 do site (preço em texto, sem telefone). */
+  const appointments = () => db.read('appointments', []).map(a => ({
     ...a,
-    price: typeof a.price === 'number' ? a.price : Number(String(a.price || '').replace(/[^\d,]/g, '').replace(',', '.')) || 0,
-    status: a.status === 'confirmed' ? 'pending' : a.status,
-    duration: a.duration || 60
+    price: typeof a.price === 'number' ? a.price : Number(String(a.price || '').replace(/[^\d]/g, '')) || 0,
+    status: ['pending', 'confirmed', 'done', 'cancelled'].includes(a.status) ? a.status : 'confirmed'
   }));
-  const blocked = () => db.read(KEYS.blocked, []);
-  const subscribers = () => db.read(KEYS.subscribers, []);
-  const check = opts => S.unavailableReason({ appointments: appointments(), blocked: blocked(), ...opts });
+  const blocked = () => db.read('blocked_slots', []);
+  const clients = () => db.read('clients', []);
+  const clientByPhone = phone => R.validPhone(phone) ? clients().find(c => c.phone === R.phoneDigits(phone)) : undefined;
 
-  async function createBooking({ itemRef, barberId, date, time, clientName, phone, notes, allowPast }) {
-    const item = findItem(itemRef);
-    if (!item || !item.active) throw new Error('Este item não está mais disponível.');
-    if (check({ date, time, barberId, duration: item.duration, allowPast })) {
-      throw new Error('Este horário não está mais disponível. Escolha outro.');
-    }
+  /** Horários de demonstração nunca bloqueiam a agenda real. */
+  const slotProblem = (date, time, ignoreId) =>
+    R.slotProblem({ appointments: appointments().filter(a => !a.demo), blocked: blocked(), hours: C.hours, date, time, ignoreId });
+
+  /* ---------- Clientes e assinaturas ---------- */
+
+  function upsertClient(data) {
+    const list = clients(), phone = R.phoneDigits(data.phone);
+    const found = list.find(c => c.phone === phone);
+    if (found) Object.assign(found, data, { phone });
+    else list.push({ id: U.uid('CLI'), createdAt: R.toDateStr(), ...data, phone });
+    save('clients', list);
+    return list.find(c => c.phone === phone);
+  }
+
+  /**
+   * Pedido de assinatura feito no site. Nasce "pending": o dono ativa depois
+   * de receber o pagamento, para ninguém liberar atendimento grátis sozinho.
+   */
+  async function subscribe({ name, phone, document, planId }) {
+    if (!plan(planId)?.active) throw new Error('Este plano não está disponível.');
+    const current = clientByPhone(phone);
+    if (current && R.subscriptionState(current) === 'active') throw new Error('Este WhatsApp já tem uma assinatura ativa. Fale com a barbearia para trocar de plano.');
+    return upsertClient({ name, phone, document, planId, subStatus: 'pending', paidUntil: null });
+  }
+
+  /** Ativa ou renova por 30 dias, emendando no vencimento se ainda estiver em dia. */
+  async function renew(phone, planId) {
+    const client = clientByPhone(phone), today = R.toDateStr();
+    if (!client) throw new Error('Cliente não encontrado.');
+    const chosen = planId || client.planId;
+    if (!plan(chosen)) throw new Error('Escolha um plano.');
+    const running = R.subscriptionState(client) === 'active';
+    upsertClient({
+      phone, planId: chosen, subStatus: 'active',
+      since: running ? client.since : today,
+      paidUntil: running ? R.addDays(client.paidUntil, R.PLAN_DAYS) : R.addDays(today, R.PLAN_DAYS - 1)
+    });
+  }
+
+  async function changePlan(phone, planId) {
+    if (!plan(planId)) throw new Error('Plano não encontrado.');
+    upsertClient({ phone, planId });
+    reprice(phone);
+  }
+
+  async function cancelSubscription(phone) {
+    upsertClient({ phone, subStatus: 'cancelled', paidUntil: null });
+    reprice(phone);
+  }
+
+  /** Recalcula, em ordem de data, os atendimentos futuros que usavam o benefício. */
+  function reprice(phone) {
+    const client = clientByPhone(phone), today = R.toDateStr();
+    const all = appointments();
+    const pending = all
+      .filter(a => a.covered && a.date >= today && a.status !== 'done' && a.status !== 'cancelled' && R.phoneDigits(a.phone) === client.phone)
+      .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    pending.forEach(a => { a.covered = false; });
+    pending.forEach(a => {
+      const q = R.quote({ client, plan: plan(client.planId), service: service(a.serviceId), date: a.date, appointments: all });
+      Object.assign(a, { covered: q.covered, price: q.price, planId: q.covered ? client.planId : null });
+    });
+    save('appointments', all);
+  }
+
+  /* ---------- Agendamentos ---------- */
+
+  /**
+   * Cria um agendamento.
+   * fitIn = encaixe feito pelo dono: ignora grade e conflitos.
+   */
+  async function book({ serviceId, date, time, name, phone, notes = '', useBenefit = true, status = 'pending', fitIn = false }) {
+    const item = service(serviceId);
+    if (!item || !item.active) throw new Error('Serviço indisponível.');
+    if (!fitIn && slotProblem(date, time)) throw new Error('Esse horário não está mais livre. Escolha outro.');
+    const client = clientByPhone(phone);
+    const q = R.quote({ client, plan: plan(client?.planId), service: item, date, useBenefit, appointments: appointments() });
     const appointment = {
-      id: U.uid('AX'), clientName, phone, notes, barberId, date, time,
-      itemType: item.type, itemId: item.id, service: item.name, price: item.price,
-      duration: item.duration, status: 'pending', createdAt: new Date().toISOString()
+      id: U.uid('AX'), serviceId, service: U.serviceName(item), date, time, clientName: name, phone: R.phoneDigits(phone), notes,
+      includes: item.includes, price: q.price, covered: q.covered, planId: q.covered ? client.planId : null, status, createdAt: new Date().toISOString()
     };
-    save(KEYS.appointments, [...appointments(), appointment]);
-    const known = subscribers().some(s => s.planId === item.id && s.status !== 'cancelled' && s.phone === phone);
-    if (item.type === 'plan' && !known) await addSubscriber({ name: clientName, phone, planId: item.id, status: 'pending' });
+    save('appointments', [...appointments(), appointment]);
+    if (R.validPhone(phone) && !client) upsertClient({ name, phone });
     return appointment;
   }
 
+  const update = (id, changes) => save('appointments', appointments().map(a => a.id === id ? { ...a, ...changes } : a));
+
   async function setStatus(id, status) {
-    const list = appointments(), target = list.find(a => a.id === id);
-    if (!target) return;
-    if (target.status === 'cancelled' && status !== 'cancelled' &&
-        S.findBooking(list, { ...target, ignoreId: id })) {
-      throw new Error('Já existe outro agendamento ativo neste horário.');
+    const target = appointments().find(a => a.id === id);
+    if (target?.status === 'cancelled' && status !== 'cancelled' && appointments().some(a => a.id !== id && !a.demo && a.status !== 'cancelled' && a.date === target.date && a.time === target.time)) {
+      throw new Error('Esse horário já foi ocupado por outra pessoa.');
     }
-    target.status = status;
-    save(KEYS.appointments, list);
+    // Reativação: o benefício precisa caber de novo no limite do plano
+    let changes = { status };
+    if (target?.status === 'cancelled' && target.covered) {
+      const client = clientByPhone(target.phone);
+      const q = R.quote({ client, plan: plan(client?.planId), service: service(target.serviceId), date: target.date, appointments: appointments(), ignoreId: id });
+      changes = { status, covered: q.covered, price: q.price, planId: q.covered ? client.planId : null };
+    }
+    update(id, changes);
   }
-  const removeAppointment = async id => save(KEYS.appointments, appointments().filter(a => a.id !== id));
+
+  async function reschedule(id, date, time) {
+    const a = appointments().find(x => x.id === id);
+    const problem = slotProblem(date, time, id);
+    if (problem) throw new Error({ closed: 'A barbearia não atende nesse horário.', past: 'Esse horário já passou.', blocked: 'Horário bloqueado.', taken: 'Horário ocupado.' }[problem]);
+    const client = clientByPhone(a.phone);
+    const q = a.covered
+      ? R.quote({ client, plan: plan(client?.planId), service: service(a.serviceId), date, appointments: appointments(), ignoreId: id })
+      : { price: a.price, covered: false };
+    update(id, { date, time, price: q.price, covered: q.covered, planId: q.covered ? client.planId : null, status: 'confirmed' });
+  }
+
+  /** Dá baixa na presença: conclui o horário de hoje ou registra a visita sem hora marcada. */
+  async function checkIn(phone, serviceId) {
+    const client = clientByPhone(phone), today = R.toDateStr();
+    const open = appointments().find(a => a.date === today && a.phone === client.phone && ['pending', 'confirmed'].includes(a.status));
+    if (open) return update(open.id, { status: 'done' });
+    const time = new Date().toTimeString().slice(0, 5);
+    await book({ serviceId, date: today, time, name: client.name, phone, status: 'done', fitIn: true, notes: 'Presença registrada no balcão' });
+  }
 
   async function toggleBlock(date, time) {
-    const list = blocked(), rest = list.filter(b => !(b.date === date && b.time === time));
-    save(KEYS.blocked, rest.length < list.length ? rest : [...list, { date, time, blockedAt: new Date().toISOString() }]);
+    const rest = blocked().filter(b => !(b.date === date && b.time === time));
+    save('blocked_slots', rest.length < blocked().length ? rest : [...blocked(), { date, time }]);
   }
 
-  async function addSubscriber({ name, phone, planId, status = 'active' }) {
-    const plan = findItem(`plan:${planId}`);
-    if (!plan) throw new Error('Plano não encontrado.');
-    save(KEYS.subscribers, [...subscribers(), { id: U.uid('SUB'), name, phone, planId, planName: plan.name, price: plan.price, status, createdAt: new Date().toISOString() }]);
+  async function removeDemo() {
+    db.write('clients', clients().filter(c => !c.demo));
+    save('appointments', appointments().filter(a => !a.demo));
   }
-  const setSubscriberStatus = async (id, status) => save(KEYS.subscribers, subscribers().map(s => s.id === id ? { ...s, status } : s));
 
   return {
-    catalog, saveCatalog, findItem, originalPrice, appointments, blocked, subscribers, check,
-    createBooking, setStatus, removeAppointment, toggleBlock, addSubscriber, setSubscriberStatus,
+    catalog, saveCatalog, service, plan, appointments, blocked, clients, clientByPhone, slotProblem, upsertClient,
+    subscribe, renew, changePlan, cancelSubscription, book, setStatus, reschedule, checkIn, toggleBlock, removeDemo,
     onChange: fn => listeners.add(fn)
   };
 })();
