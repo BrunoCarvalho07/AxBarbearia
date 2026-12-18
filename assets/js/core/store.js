@@ -1,38 +1,42 @@
 /**
  * AX BARBEARIA · CAMADA DE SERVIÇO
- * Todas as ações do sistema passam por aqui. As gravações são "async" para
- * que a troca por um banco de dados remoto não exija mudar as telas.
+ * Todas as ações do sistema passam por aqui. As regras ficam neste arquivo e
+ * funcionam com qualquer "backend" (onde os dados são guardados):
  *
- * Coleções: catalog, appointments, blocked_slots, clients
+ *   backend.read(key, fallback)   lê uma coleção (appointments, clients, blocked_slots)
+ *   backend.save(key, value)      grava a coleção inteira (pode ser async)
+ *   backend.catalog()             devolve { services, plans, chemicals }
+ *   backend.saveCatalog(data)     grava o catálogo
+ *   backend.onExternal(fn)        avisa quando outra aba/aparelho mudou os dados
+ *
+ * Neste arquivo está o backend LOCAL (localStorage). O backend do Supabase
+ * está em remote-store.js e reaproveita todas as regras daqui.
  */
-window.AXStore = (() => {
-  const R = window.AXRules, U = window.AXUtils, db = window.AXStorage, C = window.AX_CONFIG;
+window.AXStoreFactory = backend => {
+  const R = window.AXRules, U = window.AXUtils, C = window.AX_CONFIG;
   const listeners = new Set();
   const emit = () => listeners.forEach(fn => fn());
-  const save = (key, value) => { db.write(key, value); emit(); };
-  db.onExternalChange(emit);
+  const save = async (key, value) => { await backend.save(key, value); emit(); };
+  const read = (key, fallback) => backend.read(key, fallback);
+  backend.onExternal?.(emit);
 
   /* ---------- Catálogo ---------- */
 
-  /** Usa a edição local do dono; um arquivo publicado mais novo tem prioridade. */
-  function catalog() {
-    const local = db.read('catalog_v4', null), published = window.AX_CATALOG;
-    return structuredClone(local && local.updatedAt >= published.updatedAt ? local : published);
-  }
-  const saveCatalog = async data => save('catalog_v4', { ...data, updatedAt: Date.now() });
+  const catalog = () => backend.catalog();
+  const saveCatalog = async data => { await backend.saveCatalog(data); emit(); };
   const service = id => catalog().services.find(s => s.id === id);
   const plan = id => catalog().plans.find(p => p.id === id);
 
   /* ---------- Leitura ---------- */
 
   /** Converte registros da versão 1 do site (preço em texto, sem telefone). */
-  const appointments = () => db.read('appointments', []).map(a => ({
+  const appointments = () => read('appointments', []).map(a => ({
     ...a,
     price: typeof a.price === 'number' ? a.price : Number(String(a.price || '').replace(/[^\d]/g, '')) || 0,
     status: ['pending', 'confirmed', 'done', 'cancelled'].includes(a.status) ? a.status : 'confirmed'
   }));
-  const blocked = () => db.read('blocked_slots', []);
-  const clients = () => db.read('clients', []);
+  const blocked = () => read('blocked_slots', []);
+  const clients = () => read('clients', []);
   const clientByPhone = phone => R.validPhone(phone) ? clients().find(c => c.phone === R.phoneDigits(phone)) : undefined;
 
   /** Horários de demonstração nunca bloqueiam a agenda real. */
@@ -41,12 +45,12 @@ window.AXStore = (() => {
 
   /* ---------- Clientes e assinaturas ---------- */
 
-  function upsertClient(data) {
+  async function upsertClient(data) {
     const list = clients(), phone = R.phoneDigits(data.phone);
     const found = list.find(c => c.phone === phone);
     if (found) Object.assign(found, data, { phone });
     else list.push({ id: U.uid('CLI'), createdAt: R.toDateStr(), ...data, phone });
-    save('clients', list);
+    await save('clients', list);
     return list.find(c => c.phone === phone);
   }
 
@@ -58,7 +62,7 @@ window.AXStore = (() => {
     if (!plan(planId)?.active) throw new Error('Este plano não está disponível.');
     const current = clientByPhone(phone);
     if (current && R.subscriptionState(current) === 'active') throw new Error('Este WhatsApp já tem uma assinatura ativa. Fale com a barbearia para trocar de plano.');
-    return upsertClient({ name, phone, document, planId, subStatus: 'pending', paidUntil: null });
+    await upsertClient({ name, phone, document, planId, subStatus: 'pending', paidUntil: null });
   }
 
   /** Ativa ou renova por 30 dias, emendando no vencimento se ainda estiver em dia. */
@@ -68,7 +72,7 @@ window.AXStore = (() => {
     const chosen = planId || client.planId;
     if (!plan(chosen)) throw new Error('Escolha um plano.');
     const running = R.subscriptionState(client) === 'active';
-    upsertClient({
+    await upsertClient({
       phone, planId: chosen, subStatus: 'active',
       since: running ? client.since : today,
       paidUntil: running ? R.addDays(client.paidUntil, R.PLAN_DAYS) : R.addDays(today, R.PLAN_DAYS - 1)
@@ -77,17 +81,17 @@ window.AXStore = (() => {
 
   async function changePlan(phone, planId) {
     if (!plan(planId)) throw new Error('Plano não encontrado.');
-    upsertClient({ phone, planId });
-    reprice(phone);
+    await upsertClient({ phone, planId });
+    await reprice(phone);
   }
 
   async function cancelSubscription(phone) {
-    upsertClient({ phone, subStatus: 'cancelled', paidUntil: null });
-    reprice(phone);
+    await upsertClient({ phone, subStatus: 'cancelled', paidUntil: null });
+    await reprice(phone);
   }
 
   /** Recalcula, em ordem de data, os atendimentos futuros que usavam o benefício. */
-  function reprice(phone) {
+  async function reprice(phone) {
     const client = clientByPhone(phone), today = R.toDateStr();
     const all = appointments();
     const pending = all
@@ -98,7 +102,7 @@ window.AXStore = (() => {
       const q = R.quote({ client, plan: plan(client.planId), service: service(a.serviceId), date: a.date, appointments: all });
       Object.assign(a, { covered: q.covered, price: q.price, planId: q.covered ? client.planId : null });
     });
-    save('appointments', all);
+    await save('appointments', all);
   }
 
   /* ---------- Agendamentos ---------- */
@@ -115,10 +119,10 @@ window.AXStore = (() => {
     const q = R.quote({ client, plan: plan(client?.planId), service: item, date, useBenefit, appointments: appointments() });
     const appointment = {
       id: U.uid('AX'), serviceId, service: U.serviceName(item), date, time, clientName: name, phone: R.phoneDigits(phone), notes,
-      includes: item.includes, price: q.price, covered: q.covered, planId: q.covered ? client.planId : null, status, createdAt: new Date().toISOString()
+      includes: item.includes, fitIn, price: q.price, covered: q.covered, planId: q.covered ? client.planId : null, status, createdAt: new Date().toISOString()
     };
-    save('appointments', [...appointments(), appointment]);
-    if (R.validPhone(phone) && !client) upsertClient({ name, phone });
+    await save('appointments', [...appointments(), appointment]);
+    if (R.validPhone(phone) && !client) await upsertClient({ name, phone });
     return appointment;
   }
 
@@ -136,7 +140,7 @@ window.AXStore = (() => {
       const q = R.quote({ client, plan: plan(client?.planId), service: service(target.serviceId), date: target.date, appointments: appointments(), ignoreId: id });
       changes = { status, covered: q.covered, price: q.price, planId: q.covered ? client.planId : null };
     }
-    update(id, changes);
+    await update(id, changes);
   }
 
   async function reschedule(id, date, time) {
@@ -147,7 +151,7 @@ window.AXStore = (() => {
     const q = a.covered
       ? R.quote({ client, plan: plan(client?.planId), service: service(a.serviceId), date, appointments: appointments(), ignoreId: id })
       : { price: a.price, covered: false };
-    update(id, { date, time, price: q.price, covered: q.covered, planId: q.covered ? client.planId : null, status: 'confirmed' });
+    await update(id, { date, time, price: q.price, covered: q.covered, planId: q.covered ? client.planId : null, status: 'confirmed' });
   }
 
   /** Dá baixa na presença: conclui o horário de hoje ou registra a visita sem hora marcada. */
@@ -161,17 +165,52 @@ window.AXStore = (() => {
 
   async function toggleBlock(date, time) {
     const rest = blocked().filter(b => !(b.date === date && b.time === time));
-    save('blocked_slots', rest.length < blocked().length ? rest : [...blocked(), { date, time }]);
+    await save('blocked_slots', rest.length < blocked().length ? rest : [...blocked(), { date, time }]);
   }
 
   async function removeDemo() {
-    db.write('clients', clients().filter(c => !c.demo));
-    save('appointments', appointments().filter(a => !a.demo));
+    await save('clients', clients().filter(c => !c.demo));
+    await save('appointments', appointments().filter(a => !a.demo));
+  }
+
+  /**
+   * Situação do cliente para o formulário de agendamento: plano, usos, valor.
+   * Devolve o mesmo formato da função ax_member_info do Supabase.
+   */
+  async function memberInfo({ phone, date, serviceId, useBenefit = true }) {
+    const item = service(serviceId), client = clientByPhone(phone);
+    const state = client ? R.subscriptionState(client, date) : 'none';
+    const quote = R.quote({ client, plan: plan(client?.planId), service: item, date, useBenefit, appointments: appointments() });
+    if (!client || state === 'none') return { found: false, quote };
+    const p = plan(client.planId);
+    return {
+      found: true, state, planName: p?.name || null, maxUses: p?.limit || 0, paidUntil: client.paidUntil || null,
+      uses: state === 'active' ? R.usesInCycle({ client, appointments: appointments(), date }) : 0,
+      monthCount: R.monthVisits(appointments(), phone, R.monthKey(date)).length,
+      coversService: R.covers(p, item), quote
+    };
   }
 
   return {
-    catalog, saveCatalog, service, plan, appointments, blocked, clients, clientByPhone, slotProblem, upsertClient,
+    mode: 'local', ready: Promise.resolve(),
+    catalog, saveCatalog, service, plan, appointments, blocked, clients, clientByPhone, slotProblem, upsertClient, memberInfo,
     subscribe, renew, changePlan, cancelSubscription, book, setStatus, reschedule, checkIn, toggleBlock, removeDemo,
-    onChange: fn => listeners.add(fn)
+    onChange: fn => listeners.add(fn), emit
   };
-})();
+};
+
+/* ---------- Backend local: tudo no localStorage deste navegador ---------- */
+window.AXStore = window.AXStoreFactory((() => {
+  const db = window.AXStorage;
+  return {
+    read: (key, fallback) => db.read(key, fallback),
+    save: (key, value) => db.write(key, value),
+    /** Usa a edição local do dono; um arquivo publicado mais novo tem prioridade. */
+    catalog() {
+      const local = db.read('catalog_v4', null), published = window.AX_CATALOG;
+      return structuredClone(local && local.updatedAt >= published.updatedAt ? local : published);
+    },
+    saveCatalog: data => db.write('catalog_v4', { ...data, updatedAt: Date.now() }),
+    onExternal: fn => db.onExternalChange(fn)
+  };
+})());

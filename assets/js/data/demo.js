@@ -5,7 +5,7 @@
  */
 (() => {
   const R = window.AXRules, db = window.AXStorage;
-  if (!window.AX_CONFIG.demoData || db.read('demo_seeded', false)) return;
+  if (!window.AX_CONFIG.demoData || window.AX_CONFIG.supabase?.url || db.read('demo_seeded', false)) return;
 
   const today = R.toDateStr(), now = new Date();
   const day = offset => R.toDateStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset));

@@ -20,5 +20,12 @@ window.AX_CONFIG = {
    * Carrega clientes e horários fictícios na primeira visita, para demonstração.
    * ANTES DE PUBLICAR PARA CLIENTES REAIS, mude para false.
    */
-  demoData: true
+  demoData: true,
+
+  /**
+   * Banco de dados online (Supabase). Deixe vazio para usar só o navegador (modo local).
+   * Preencha com os dados de Project Settings > API do seu projeto.
+   * A chave "anon" (pública) é feita para ficar aqui. NUNCA coloque a "service_role".
+   */
+  supabase: { url: '', anonKey: '' }
 };

@@ -1,15 +1,19 @@
 /**
  * AX BARBEARIA · PAINEL: acesso por PIN
  *
- * O PIN é criado no primeiro acesso e guardado como hash (PBKDF2). Nenhuma
- * senha fica no código. IMPORTANTE: isto é uma trava de tela, não segurança de
- * servidor. Com banco de dados online, use a autenticação do provedor.
+ * DOIS MODOS:
+ *  - Local (sem Supabase): PIN criado no primeiro acesso e guardado como hash
+ *    (PBKDF2). É só uma trava de tela, não segurança de servidor.
+ *  - Supabase: login com e-mail e senha do Supabase Auth. A segurança real é
+ *    do banco (RLS): sem login válido, ele não entrega nenhum dado.
+ * Nenhuma senha fica no código.
  */
 (() => {
   const A = window.AXAdmin, S = window.AXStore, db = window.AXStorage;
   const { $ } = window.AXUtils;
   const SESSION = 'ax_admin_ok';
-  const creating = () => !db.read('pin', null);
+  const remote = S.mode === 'remote';
+  const creating = () => !remote && !db.read('pin', null);
   let attempts = 0;
 
   const hex = bytes => [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -33,6 +37,16 @@
   }
 
   function showGate() {
+    if (remote) {
+      $('pinTitle').textContent = 'Área do barbeiro';
+      $('pinHint').textContent = 'Entre com o e-mail e a senha do painel.';
+      $('emailWrap').hidden = false; $('email').required = true;
+      $('pinLabel').textContent = 'Senha'; $('pin').removeAttribute('inputmode');
+      $('newPinTitle').textContent = 'Trocar senha'; $('newPinLabel').textContent = 'Nova senha (mínimo 8 caracteres)';
+      $('newPin').removeAttribute('inputmode'); $('newPinBtn').textContent = 'Salvar senha';
+      $('exportPanel').hidden = true; // com banco online os preços já valem para todos
+      return;
+    }
     $('pinTitle').textContent = creating() ? 'Crie seu PIN' : 'Área do barbeiro';
     $('pinHint').textContent = creating() ? 'Primeiro acesso: escolha de 6 a 12 números.' : 'Digite o PIN para entrar.';
     $('pinAgainWrap').hidden = !creating();
@@ -44,7 +58,9 @@
     error.textContent = '';
     button.disabled = true;
     try {
-      if (creating()) {
+      if (remote) {
+        await S.adminLogin($('email').value.trim(), pin);
+      } else if (creating()) {
         if (pin !== $('pinAgain').value) throw new Error('Os dois campos estão diferentes.');
         await savePin(pin);
       } else {
@@ -63,12 +79,21 @@
 
   $('newPinForm').addEventListener('submit', async e => {
     e.preventDefault();
-    try { await savePin($('newPin').value); e.target.reset(); A.toast('PIN atualizado.'); }
+    try {
+      if (remote) {
+        if ($('newPin').value.length < 8) throw new Error('Use pelo menos 8 caracteres.');
+        await S.changePassword($('newPin').value);
+      } else await savePin($('newPin').value);
+      e.target.reset(); A.toast(remote ? 'Senha atualizada.' : 'PIN atualizado.');
+    }
     catch (error) { A.toast(error.message); }
   });
 
-  $('logout').addEventListener('click', () => { sessionStorage.removeItem(SESSION); location.reload(); });
+  $('logout').addEventListener('click', () => { sessionStorage.removeItem(SESSION); S.logout?.(); location.reload(); });
   S.onChange(() => { if (!$('app').hidden) A.refresh(); });
 
-  if (sessionStorage.getItem(SESSION) && !creating()) open(); else showGate();
+  // No modo remoto, espera o banco responder para saber se já há login válido
+  S.ready.then(() => {
+    if (remote ? S.isAdmin() : sessionStorage.getItem(SESSION) && !creating()) open(); else showGate();
+  });
 })();

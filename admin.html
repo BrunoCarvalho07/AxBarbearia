@@ -8,7 +8,8 @@
   <link rel="icon" href="assets/images/logo.png">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/admin.css">
-  <script>try { if (localStorage.getItem('ax_theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
+  <script>window.AX_ADMIN_PAGE = true; /* ativa o login do barbeiro (ver remote-store.js) */
+    try { if (localStorage.getItem('ax_theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
 </head>
 <body>
   <!-- ===================== ACESSO POR PIN ===================== -->
@@ -17,7 +18,8 @@
       <img src="assets/images/logo.png" alt="" width="80" height="80">
       <h1 id="pinTitle">Área do barbeiro</h1>
       <p class="hint" id="pinHint"></p>
-      <label>PIN<input type="password" id="pin" inputmode="numeric" autocomplete="current-password" maxlength="12" required></label>
+      <label id="emailWrap" hidden>E-mail<input type="email" id="email" autocomplete="username" maxlength="120"></label>
+      <label><span id="pinLabel">PIN</span><input type="password" id="pin" inputmode="numeric" autocomplete="current-password" maxlength="72" required></label>
       <label id="pinAgainWrap" hidden>Repita o PIN<input type="password" id="pinAgain" inputmode="numeric" autocomplete="new-password" maxlength="12"></label>
       <button class="btn btn-gold btn-block">Entrar</button>
       <div class="feedback error" id="pinError" role="alert"></div>
@@ -85,7 +87,7 @@
 
       <!-- AJUSTES -->
       <section data-panel="ajustes" hidden>
-        <div class="panel">
+        <div class="panel" id="exportPanel">
           <h2>Publicar preços para todos</h2>
           <p class="hint">As alterações valem neste navegador. Para os clientes verem, exporte o arquivo e substitua <code>assets/js/data/catalog.js</code> no site publicado.</p>
           <button class="btn" data-act="export-catalog">Exportar catálogo</button>
@@ -96,9 +98,9 @@
           <button class="btn" data-act="backup">Baixar backup</button>
         </div>
         <form class="panel" id="newPinForm">
-          <h2>Trocar PIN</h2>
-          <label>Novo PIN (6 a 12 números)<input type="password" id="newPin" inputmode="numeric" maxlength="12" autocomplete="new-password"></label>
-          <button class="btn">Salvar PIN</button>
+          <h2 id="newPinTitle">Trocar PIN</h2>
+          <label><span id="newPinLabel">Novo PIN (6 a 12 números)</span><input type="password" id="newPin" inputmode="numeric" maxlength="72" autocomplete="new-password"></label>
+          <button class="btn" id="newPinBtn">Salvar PIN</button>
         </form>
       </section>
     </div>
@@ -125,6 +127,8 @@
   <script src="assets/js/core/utils.js"></script>
   <script src="assets/js/core/storage.js"></script>
   <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/supabase.js"></script>
+  <script src="assets/js/core/remote-store.js"></script>
   <script src="assets/js/data/demo.js"></script>
   <script src="assets/js/admin/ui.js"></script>
   <script src="assets/js/admin/agenda.js"></script>

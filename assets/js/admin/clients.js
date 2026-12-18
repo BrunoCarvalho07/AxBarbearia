@@ -70,7 +70,7 @@
         <label class="check"><input type="checkbox" name="paid"> Pagamento recebido: ativar agora</label>`, async v => {
         if (!v.name.trim() || !R.validPhone(v.phone)) throw new Error('Informe nome e WhatsApp com DDD.');
         if (S.clientByPhone(v.phone)) throw new Error('Esse WhatsApp já está cadastrado.');
-        S.upsertClient({ name: v.name.trim(), phone: v.phone, planId: v.planId || null, subStatus: v.planId ? 'pending' : null, paidUntil: null });
+        await S.upsertClient({ name: v.name.trim(), phone: v.phone, planId: v.planId || null, subStatus: v.planId ? 'pending' : null, paidUntil: null });
         if (v.planId && v.paid) await S.renew(v.phone);
       });
     }

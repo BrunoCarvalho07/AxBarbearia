@@ -27,49 +27,48 @@
       : `<p>${esc(C.hoursLabel)}</p>`;
   }
 
+  /** Situação do cliente (plano, usos, valor) para o telefone, serviço e data escolhidos. */
+  let info = null, requestId = 0;
+  async function loadInfo() {
+    const id = ++requestId; // descarta respostas antigas se o cliente continuar digitando
+    const result = await S.memberInfo({ phone: phone.value, date: date.value, serviceId: $('bookService').value, useBenefit });
+    if (id !== requestId) return;
+    info = result;
+    renderMember();
+    renderSummary();
+  }
+
   /** Mostra plano e uso do mês quando o WhatsApp informado é de um assinante. */
   function renderMember() {
-    const client = S.clientByPhone(phone.value);
-    const state = R.subscriptionState(client, date.value);
-    if (!client || state === 'none') {
-      // Pelo nome só damos uma dica: o benefício exige o WhatsApp cadastrado
-      const typed = name.value.trim().toLowerCase();
-      const hint = !R.validPhone(phone.value) && typed.length >= 5 && S.clients().some(c => c.planId && c.name.toLowerCase() === typed);
-      box.hidden = !hint;
-      box.innerHTML = hint ? '<p>Se você é assinante, informe o WhatsApp do cadastro para usar o plano.</p>' : '';
-      return;
-    }
-    const plan = S.plan(client.planId), service = S.service($('bookService').value);
+    if (!info?.found) { box.hidden = true; box.innerHTML = ''; return; }
+    const service = S.service($('bookService').value), q = info.quote;
     const month = R.monthKey(date.value || R.toDateStr());
-    const visits = R.monthVisits(S.appointments(), client.phone, month);
-    const used = visits.length
-      ? `Você já tem ${visits.length} horário(s) em ${U.monthName(month + '-01')}: ${visits.map(v => U.dateBR(v.date).slice(0, 5)).join(', ')}.`
+    const used = info.monthCount
+      ? `Você já tem ${info.monthCount} horário(s) em ${U.monthName(month + '-01')}.`
       : `Nenhum horário em ${U.monthName(month + '-01')} ainda.`;
-    const label = { active: ['ok', 'Assinatura ativa'], pending: ['warn', 'Aguardando pagamento'], expired: ['bad', 'Assinatura vencida'], cancelled: ['bad', 'Assinatura cancelada'] }[state];
+    const label = { active: ['ok', 'Assinatura ativa'], pending: ['warn', 'Aguardando pagamento'], expired: ['bad', 'Assinatura vencida'], cancelled: ['bad', 'Assinatura cancelada'] }[info.state];
     let choice = '', usage = '';
-    if (state === 'active') {
-      const args = { client, plan, service, date: date.value, appointments: S.appointments() };
-      const q = R.quote(args);
-      if (plan.limit) usage = `<p>Plano: ${R.usesInCycle(args)} de ${plan.limit} usos, válido até ${U.dateBR(client.paidUntil)}.</p>`;
-      choice = q.covered
+    if (info.state === 'active') {
+      if (info.maxUses) usage = `<p>Plano: ${info.uses} de ${info.maxUses} usos, válido até ${U.dateBR(info.paidUntil)}.</p>`;
+      choice = q.covered || (!q.reason && info.coversService)
         ? `<label><input type="radio" name="benefit" value="yes" ${useBenefit ? 'checked' : ''}> Usar meu plano (R$ 0)</label>
-           <label><input type="radio" name="benefit" value="no" ${useBenefit ? '' : 'checked'}> Pagar como avulso (${money(service.price)})</label>`
+           <label><input type="radio" name="benefit" value="no" ${useBenefit ? '' : 'checked'}> Pagar como avulso (${money(service?.price)})</label>`
         : `<p>${q.reason === 'limit' ? 'Você já usou todos os atendimentos deste período.' : 'Seu plano não cobre este serviço.'} Valor avulso: ${money(service?.price)}.</p>`;
     }
     box.hidden = false;
-    box.innerHTML = `<span class="badge badge-${label[0]}">${label[1]}</span> <strong>${esc(plan?.name || 'Plano')}</strong><p>${used}</p>${usage}${choice}`;
+    box.innerHTML = `<span class="badge badge-${label[0]}">${label[1]}</span> <strong>${esc(info.planName || 'Plano')}</strong><p>${used}</p>${usage}${choice}`;
   }
 
   function renderSummary() {
     const service = S.service($('bookService').value);
-    const client = S.clientByPhone(phone.value);
-    const q = R.quote({ client, plan: S.plan(client?.planId), service, date: date.value, useBenefit, appointments: S.appointments() });
     $('sumService').textContent = service ? U.serviceName(service) : '-';
     $('sumWhen').textContent = time ? `${U.dateBR(date.value)} às ${time}` : 'Escolha um horário';
+    // Sem plano (ou sem resposta ainda) vale o preço cheio do serviço
+    const q = info?.quote || { covered: false, price: service?.price || 0 };
     $('sumPrice').textContent = q.covered ? 'R$ 0 (plano)' : money(q.price);
   }
 
-  const refresh = () => { renderSlots(); renderMember(); renderSummary(); };
+  const refresh = () => { renderSlots(); renderSummary(); loadInfo(); };
 
   function message(text, error = false) {
     const el = $('bookFeedback');
@@ -81,7 +80,7 @@
     if (e.target.name === 'benefit') useBenefit = e.target.value === 'yes';
     if (e.target === date) time = '';
     message('');
-    if (e.target === date || e.target.id === 'bookService' || e.target === phone || e.target === name) refresh();
+    if (e.target === date || e.target.id === 'bookService' || e.target === phone || e.target.name === 'benefit') refresh();
     else renderSummary();
   });
 
