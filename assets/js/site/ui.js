@@ -63,4 +63,12 @@
 
   /* ---------- Links de WhatsApp com mensagem pronta ---------- */
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = window.AXUtils.waLink(window.AX_CONFIG.whatsapp, a.dataset.wa); });
+
+  /* ---------- Avaliações: setas rolam o carrossel para o lado ---------- */
+  const revTrack = document.getElementById('revTrack');
+  if (revTrack) {
+    const step = () => Math.max(240, revTrack.clientWidth * 0.8);
+    document.querySelector('.rev-prev')?.addEventListener('click', () => revTrack.scrollBy({ left: -step(), behavior: 'smooth' }));
+    document.querySelector('.rev-next')?.addEventListener('click', () => revTrack.scrollBy({ left: step(), behavior: 'smooth' }));
+  }
 })();

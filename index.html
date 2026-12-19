@@ -54,7 +54,7 @@
     "image": "https://axbarbearia.com.br/assets/images/logo.png",
     "@id": "https://axbarbearia.com.br/#barbershop",
     "url": "https://axbarbearia.com.br/",
-    "telephone": "+5511948568716",
+    "telephone": "+5511948189816",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
@@ -73,12 +73,13 @@
       {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": [
+          "Tuesday",
           "Wednesday",
           "Thursday",
           "Friday"
         ],
-        "opens": "10:30",
-        "closes": "20:30"
+        "opens": "09:00",
+        "closes": "19:00"
       },
       {
         "@type": "OpeningHoursSpecification",
@@ -96,7 +97,7 @@
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "5.0",
-      "reviewCount": "120"
+      "reviewCount": "44"
     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -198,7 +199,7 @@
       <a href="admin.html"><em>05.</em> Área do Barbeiro</a>
     </nav>
     <div class="drawer-actions">
-      <a class="btn btn-ghost" data-wa="Olá! Vim pelo site da AX Barbearia." target="_blank" rel="noopener noreferrer" href="https://wa.me/5511948568716"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+      <a class="btn btn-ghost" data-wa="Olá! Vim pelo site da AX Barbearia." target="_blank" rel="noopener noreferrer" href="https://wa.me/5511948189816"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
       <a class="btn btn-gold" href="#agendamento">Agendar horário</a>
     </div>
   </aside>
@@ -216,7 +217,7 @@
           <a href="#clube" class="btn btn-ghost">Conhecer o Clube AX</a>
         </div>
         <ul class="hero-facts">
-          <li><strong>Qua–Sex</strong>10:30 às 20:30</li>
+          <li><strong>Ter–Sex</strong>9h às 19h</li>
           <li><strong>Sábado</strong>9h às 17h</li>
           <li><strong>Pagamento</strong>Pix, cartão e dinheiro</li>
         </ul>
@@ -267,7 +268,7 @@
       <div class="chemicals">
         <h3 class="group-title">Químicas <small>valores sob consulta</small></h3>
         <ul id="chemicals"></ul>
-        <a class="btn btn-ghost" data-wa="Olá! Quero saber o valor de uma química." href="https://wa.me/5511948568716" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar valor</a>
+        <a class="btn btn-ghost" data-wa="Olá! Quero saber o valor de uma química." href="https://wa.me/5511948189816" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar valor</a>
       </div>
     </div>
   </section>
@@ -360,11 +361,139 @@
         <p class="kicker">Avaliações</p>
         <h2 id="revTitle" data-razor>Quem sentou, <span class="gold">voltou</span></h2>
       </header>
-      <div class="reviews" data-stagger>
-        <blockquote><span class="stars" aria-label="5 estrelas">★★★★★</span><p>"Melhor barbearia da Penha sem dúvidas! Fica pertinho do metrô Guilhermina, atendimento nota mil, pontualidade no agendamento e o corte com degradê navalhado ficou perfeito."</p><cite>Matheus Santana<small>Avaliação no Google Maps</small></cite></blockquote>
-        <blockquote><span class="stars" aria-label="5 estrelas">★★★★★</span><p>"A barboterapia é fantástica. A toalha quente e os produtos deixam a pele lisa sem irritar em nada. O ambiente tem muito bom gosto e a facilidade de pagar no Pix/Cartão ajuda muito."</p><cite>Rodrigo Carvalho<small>Cliente frequente</small></cite></blockquote>
-        <blockquote><span class="stars" aria-label="5 estrelas">★★★★★</span><p>"Sempre faço o Combo Ax (corte + barba). Saio renovado! O sistema de agendar e falar direto no WhatsApp facilita demais a vida. Recomendo de olhos fechados na região."</p><cite>Gabriel Almeida<small>Avaliação no Google Maps</small></cite></blockquote>
+      <div class="rev-summary">
+        <a class="rev-score" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Nota 5,0 em 44 avaliações no Google Maps. Ver todas">
+          <strong>5,0</strong><span class="stars" aria-hidden="true">★★★★★</span><small>44 avaliações no Google</small>
+        </a>
+        <a class="btn btn-ghost" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i> Ver todas no Google Maps</a>
       </div>
+      <div class="rev-wrap">
+        <button type="button" class="rev-arrow rev-prev" aria-label="Avaliações anteriores"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <div class="rev-track" id="revTrack" tabindex="0" role="region" aria-label="Avaliações de clientes, role para o lado">
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Mateus Santos no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>O Jhonny é um excelente profissional! Sempre fecho pacotes de corte de cabelo e barba com ele, e o acabamento é surreal. Muito atento aos detalhes e consistente na qualidade do trabalho. É um profissional de confiança que recomendo de olhos fechados!</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">M</i><cite>Mateus Santos<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Rafael Jose no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Atendimento nota 10 e serviço impecável. Fiz corte com lâmina, lavagem e corte infantil, e sai super satisfeito com o resultado. Com certeza voltarei!</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">R</i><cite>Rafael Jose<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Danilo Furlan no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Jonny é um barbeiro atento aos detalhes , deixa o cliente a vontade durante o corte ! Já alguns meses que estou satisfeito com trabalho dele !</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">D</i><cite>Danilo Furlan<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Rafael Paulino no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Ótima barbearia! O cabeleireiro restaura minha auto estima todo mês com o mesmo sorriso e jeito leve de conversar de sempre. Recomendo muito</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">R</i><cite>Rafael Paulino<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Lucineia Ferreira no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Barbeiro excelente cortou o cabelo do meu filho e ficou incrível, muito mais do que eu esperava.um acabamento impecável.simplismente ameiiii</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">L</i><cite>Lucineia Ferreira<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Jessica Machado no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Meu marido amou e eu também, cabelo , barba tudo feito com muito capricho 🔥🔥💙</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">J</i><cite>Jessica Machado<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Renan Scola no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Jhonny é um excelente barbeiro, corto com ele a anos, um cara de confiança.</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">R</i><cite>Renan Scola<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Ana Cleide no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Excelente profissional. Atenciosamente maravilhoso, com ética, educação e respeito.</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">A</i><cite>Ana Cleide<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Bruno Carvalho no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Corte moderno, precisão cirúrgica na navalha e resenha boa! Recomendo de olhos fechados.</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">B</i><cite>Bruno Carvalho<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Felipe Perdigão Soares no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>É um barbeiro hahah. Corto a anos é muito bom, recomendo</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">F</i><cite>Felipe Perdigão Soares<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Wesley Borges no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Excelente barbeiro! O melhor da região.</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">W</i><cite>Wesley Borges<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Jaqueline Volf no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Maravilhoso o corte, vale muito apenas fechar os pacotes , pois o barbeiro é muito habilidoso no acabamento</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">J</i><cite>Jaqueline Volf<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Welson Almeida Peniel no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Excelente nota 10 ambiente familiar e acolhedor</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">W</i><cite>Welson Almeida Peniel<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Carlos Henrique Bianquini no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Recomendo otimo atendimento qualidade nota top</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">C</i><cite>Carlos Henrique Bianquini<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de david no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Ótimo atendimento, um profissional que sabe o que está fazendo</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">D</i><cite>david<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de R R B no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>recomendo, muito atencioso ótimo profissional</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">R</i><cite>R R B<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Moisés Spiller no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Muito profissional e atendimento fora de série</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">M</i><cite>Moisés Spiller<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Ueslen Santos no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>O melhor da ZL, pode confiar 🙏</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">U</i><cite>Ueslen Santos<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de José Aparecido de Oliveira no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Muito positiva. Gostei!</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">J</i><cite>José Aparecido de Oliveira<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Ronaldo Nunes dos Santos no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Parabéns pelo profissionalismo 👏👏👏</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">R</i><cite>Ronaldo Nunes dos Santos<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Thedoctorclean Clean no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Profissional excelente corte 1000%.</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">T</i><cite>Thedoctorclean Clean<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Thalita Nery no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Excelente profissional 👏🏼👏🏼👏🏼</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">T</i><cite>Thalita Nery<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Ivanildo s da cruz Santos no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>Excelente 👏 recomendo</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">I</i><cite>Ivanildo s da cruz Santos<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+          <a class="rev-card" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Avaliação de Anderson Alfaia no Google Maps. Abrir todas as avaliações">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>O melhor da região</p>
+            <span class="rev-by"><i class="rev-av" aria-hidden="true">A</i><cite>Anderson Alfaia<small>Avaliação no Google Maps</small></cite></span>
+          </a>
+        </div>
+        <button type="button" class="rev-arrow rev-next" aria-label="Próximas avaliações"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <p class="rev-hint">Deslize para o lado para ver mais · toque em uma avaliação para abrir no Google Maps</p>
     </div>
   </section>
 
@@ -375,8 +504,8 @@
         <p class="kicker">Onde estamos</p>
         <h2 id="locTitle" data-razor>Do lado do <span class="gold">metrô</span></h2>
         <p><strong>Endereço</strong><br>Ao lado do Metrô Guilhermina, Penha de França, São Paulo - SP</p>
-        <p><strong>Funcionamento</strong><br>Quarta a sexta: 10:30 às 20:30<br>Sábado: 9h às 17h<br>Domingo a terça: fechado</p>
-        <p><strong>WhatsApp</strong><br>(11) 94856-8716</p>
+        <p><strong>Funcionamento</strong><br>Terça a sexta: 9h às 19h<br>Sábado: 9h às 17h<br>Domingo e segunda: fechado</p>
+        <p><strong>WhatsApp</strong><br>(11) 94818-9816</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="https://maps.app.goo.gl/Qq7guWSfkcZFBgSc9" target="_blank" rel="noopener noreferrer">Como chegar</a>
           <a class="btn btn-ghost" href="https://www.instagram.com/axbarbeariastudio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
@@ -422,7 +551,7 @@
           <ul>
             <li><a href="https://www.instagram.com/axbarbeariastudio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @axbarbeariastudio</a></li>
             <li><a href="https://maps.app.goo.gl/Qq7guWSfkcZFBgSc9" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Google Maps Penha</a></li>
-            <li><a href="https://wa.me/5511948568716" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> (11) 94856-8716</a></li>
+            <li><a href="https://wa.me/5511948189816" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> (11) 94818-9816</a></li>
           </ul>
         </div>
       </div>
@@ -436,7 +565,7 @@
   <!-- Botões laterais, empilhados à direita -->
   <div class="float-stack">
   <a class="float-btn float-btn--ig" href="https://www.instagram.com/axbarbeariastudio" target="_blank" rel="noopener noreferrer" aria-label="Instagram da AX Barbearia"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="tip">Instagram</span></a>
-  <a class="float-btn float-btn--wa" href="https://wa.me/5511948568716" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="tip">WhatsApp</span></a>
+  <a class="float-btn float-btn--wa" href="https://wa.me/5511948189816" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="tip">WhatsApp</span></a>
   </div>
 
   <!-- Ordem importa: configuração → regras → dados → telas -->
