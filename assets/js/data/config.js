@@ -7,6 +7,9 @@ window.AX_CONFIG = {
   /** WhatsApp no formato país + DDD + número. */
   whatsapp: '5511948189816',
 
+  /** Quantos dias à frente o cliente pode agendar. */
+  bookingDays: 30,
+
   /** Horários por dia da semana (0 = domingo). Dia ausente = fechado. */
   hours: {
     2: ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'],

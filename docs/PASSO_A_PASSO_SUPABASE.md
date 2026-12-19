@@ -86,5 +86,5 @@ Escolha **uma** opção:
 - **O telefone identifica o cliente**: quem souber o WhatsApp de um assinante consegue marcar usando o plano dele. Por isso todo agendamento chega como **Aguardando** e o barbeiro confirma; desconfie de horários estranhos e cancele.
 - **Sem proteção contra robôs**: o banco limita 5 horários em aberto por telefone, mas um spam grande exigiria CAPTCHA (próxima etapa).
 - **Pagamento e avisos**: o pagamento do plano continua sendo combinado direto (Pix). Aviso automático de novo agendamento não existe ainda; confira o painel ou o WhatsApp.
-- **Horários de funcionamento** ficam na tabela `hours` do banco (Table Editor). O texto "Quarta a sexta..." do site está em `config.js` (`hoursLabel`) e no HTML.
+- **Horários de funcionamento** ficam na tabela `hours` do banco (Table Editor). O texto "Terça a sexta..." do site está em `config.js` (`hoursLabel`) e no HTML.
 - **Se algo der erro**: abra o site, aperte F12 > Console e veja a mensagem. O erro mais comum é URL ou chave digitada errada em `config.js`.

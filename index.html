@@ -305,13 +305,14 @@
     <div class="container">
       <header class="section-head">
         <p class="kicker">Agendamento</p>
-        <h2 id="bookTitle" data-razor>Marque sua <span class="gold">cadeira</span></h2>
+        <h2 id="bookTitle" data-razor>Agende seu <span class="gold">horário já!</span></h2>
         <p>Escolha, confirme e envie o resumo no WhatsApp da barbearia.</p>
       </header>
       <form class="panel booking" id="bookingForm" novalidate>
         <div>
           <label>Serviço<select id="bookService"></select></label>
           <label>Data<input type="date" id="bookDate" required></label>
+          <div class="day-strip" id="dayStrip" role="group" aria-label="Escolha o dia (próximos 30 dias)"></div>
           <p class="field-label">Horários <small id="dayNote"></small></p>
           <div class="slots" id="slots" role="group" aria-label="Horários disponíveis"></div>
         </div>
@@ -359,7 +360,7 @@
     <div class="container">
       <header class="section-head">
         <p class="kicker">Avaliações</p>
-        <h2 id="revTitle" data-razor>Quem sentou, <span class="gold">voltou</span></h2>
+        <h2 id="revTitle" data-razor>Clientes que <span class="gold">recomendam</span></h2>
       </header>
       <div class="rev-summary">
         <a class="rev-score" href="https://maps.app.goo.gl/tLGypytYcTgbLYFp6" target="_blank" rel="noopener noreferrer" aria-label="Nota 5,0 em 44 avaliações no Google Maps. Ver todas">

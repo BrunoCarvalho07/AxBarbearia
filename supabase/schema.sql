@@ -287,9 +287,10 @@ grant execute on function ax_taken_slots(date), ax_member_info(text, date, text,
 
 -- ---------------------------------------------------------- DADOS INICIAIS ---
 
+-- Terça a sexta, 9h às 19h (o último horário é às 19:00). Sábado, 9h às 17h.
 insert into hours (weekday, slot)
-select d, t from (values (3), (4), (5)) w(d),
-  unnest(array['10:30','11:30','12:30','13:30','14:30','15:30','16:30','17:30','18:30','19:30','20:30']) t
+select d, t from (values (2), (3), (4), (5)) w(d),
+  unnest(array['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00']) t
 on conflict do nothing;
 insert into hours (weekday, slot)
 select 6, t from unnest(array['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00']) t

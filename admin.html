@@ -43,6 +43,7 @@
       <nav class="tabs" role="tablist">
         <button role="tab" data-tab="agenda" aria-selected="true">Agenda</button>
         <button role="tab" data-tab="clientes" aria-selected="false">Clientes</button>
+        <button role="tab" data-tab="financeiro" aria-selected="false">Faturamento</button>
         <button role="tab" data-tab="precos" aria-selected="false">Preços e planos</button>
         <button role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
       </nav>
@@ -72,6 +73,19 @@
           <button class="btn btn-gold" data-act="new-client">+ Cliente</button>
         </div>
         <div class="list" id="clients"></div>
+      </section>
+
+      <!-- FATURAMENTO -->
+      <section data-panel="financeiro" hidden>
+        <div id="finMonth" class="fin-block"></div>
+        <div class="toolbar">
+          <label>De<input type="date" id="finFrom"></label>
+          <label>Até<input type="date" id="finTo"></label>
+          <button class="btn btn-sm" type="button" id="finThisMonth">Este mês</button>
+          <button class="btn btn-sm" type="button" id="finLastMonth">Mês passado</button>
+          <button class="btn btn-sm" type="button" id="finLast7">Últimos 7 dias</button>
+        </div>
+        <div id="finResult" class="fin-block"></div>
       </section>
 
       <!-- PREÇOS -->
@@ -134,6 +148,7 @@
   <script src="assets/js/admin/agenda.js"></script>
   <script src="assets/js/admin/clients.js"></script>
   <script src="assets/js/admin/pricing.js"></script>
+  <script src="assets/js/admin/finance.js"></script>
   <script src="assets/js/admin/auth.js"></script>
 </body>
 </html>

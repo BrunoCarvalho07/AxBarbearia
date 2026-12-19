@@ -254,3 +254,13 @@
 .rev-card, .rev-card *, .rev-score, .rev-score * { text-decoration: none; }
 .rev-card p { color: var(--text, inherit); }
 .rev-score small { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Agendamento: faixa com os próximos 30 dias ---------- */
+.day-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 8px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.day { flex: 0 0 58px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px; background: none; color: var(--text); border: 1px solid var(--line-hi); border-radius: var(--radius); cursor: pointer; }
+.day strong { font: 600 1.25rem var(--display); line-height: 1.1; }
+.day small { color: var(--muted); text-transform: uppercase; font-size: .68rem; letter-spacing: .05em; }
+.day:hover:not(:disabled) { border-color: var(--gold); }
+.day.on { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.day.on small { color: var(--on-gold); }
+.day:disabled { opacity: .3; cursor: not-allowed; }

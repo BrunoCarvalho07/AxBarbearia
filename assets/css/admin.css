@@ -46,3 +46,11 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
 .toast { position: fixed; left: 50%; bottom: 20px; z-index: 50; translate: -50% 0; max-width: 92vw; padding: 12px 18px; background: var(--raised); border: 1px solid var(--gold); border-radius: var(--radius); }
 .toast:empty { display: none; }
 @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Faturamento ---------- */
+.fin-block { margin-bottom: 22px; }
+.fin-block h3 { font: 600 1.05rem var(--display); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px; color: var(--gold); }
+.fin-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+.fin-table th, .fin-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.fin-table th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+.card small + small { margin-top: 2px; }

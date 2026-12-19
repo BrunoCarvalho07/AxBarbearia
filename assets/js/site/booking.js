@@ -7,15 +7,33 @@
   const { $, esc, money } = U;
   const form = $('bookingForm'), date = $('bookDate'), phone = $('bookPhone'), name = $('bookName'), box = $('memberBox');
   let time = '', useBenefit = true;
+  const DAYS = C.bookingDays || 30; // quantos dias à frente o cliente pode agendar
 
   /** Primeira data (a partir de hoje) com algum horário livre. */
   function firstOpenDate() {
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i <= DAYS; i++) {
       const d = new Date(); d.setDate(d.getDate() + i);
       const day = R.toDateStr(d);
       if ((C.hours[d.getDay()] || []).some(t => !S.slotProblem(day, t))) return day;
     }
     return R.toDateStr();
+  }
+
+  /** Faixa com os próximos 30 dias: dia fechado ou sem horário livre fica apagado. */
+  function renderDays() {
+    const names = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'], months = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    let html = '';
+    for (let i = 0; i <= DAYS; i++) {
+      const d = new Date(); d.setDate(d.getDate() + i);
+      const day = R.toDateStr(d), open = (C.hours[d.getDay()] || []).some(t => !S.slotProblem(day, t));
+      html += `<button type="button" class="day${day === date.value ? ' on' : ''}" data-day="${day}" aria-pressed="${day === date.value}" ${open ? '' : 'disabled'}>
+        <small>${i === 0 ? 'hoje' : names[d.getDay()]}</small><strong>${d.getDate()}</strong><small>${months[d.getMonth()]}</small></button>`;
+    }
+    const strip = $('dayStrip');
+    const keep = strip.scrollLeft;
+    strip.innerHTML = html;
+    strip.scrollLeft = keep;
+    if (!strip.dataset.placed) { strip.dataset.placed = '1'; strip.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center' }); }
   }
 
   function renderSlots() {
@@ -68,7 +86,7 @@
     $('sumPrice').textContent = q.covered ? 'R$ 0 (plano)' : money(q.price);
   }
 
-  const refresh = () => { renderSlots(); renderSummary(); loadInfo(); };
+  const refresh = () => { renderDays(); renderSlots(); renderSummary(); loadInfo(); };
 
   function message(text, error = false) {
     const el = $('bookFeedback');
@@ -82,6 +100,14 @@
     message('');
     if (e.target === date || e.target.id === 'bookService' || e.target === phone || e.target.name === 'benefit') refresh();
     else renderSummary();
+  });
+
+  // Toque em um dia da faixa preenche a data
+  $('dayStrip').addEventListener('click', e => {
+    const b = e.target.closest('[data-day]');
+    if (!b || b.disabled) return;
+    date.value = b.dataset.day;
+    date.dispatchEvent(new Event('input', { bubbles: true }));
   });
 
   $('slots').addEventListener('click', e => {
@@ -123,6 +149,7 @@
   });
 
   date.min = R.toDateStr();
+  date.max = R.addDays(R.toDateStr(), DAYS);
   date.value = firstOpenDate();
   document.addEventListener('ax:catalog', refresh);
   S.onChange(refresh);
